@@ -5,6 +5,9 @@ describe('telefoneValido', () => {
   it.each(['(55) 99188-8782', '55991888782', '+55 55 99188-8782', '5599188878'])('aceita %s', (v) => {
     expect(telefoneValido(v)).toBe(true);
   });
+  it.each(['0 55 99188-8782', '055991888782', '0 (55) 9188-8782'])('aceita o 0 inicial em %s', (v) => {
+    expect(telefoneValido(v)).toBe(true);
+  });
   it.each(['123', 'abc', ''])('recusa %j', (v) => {
     expect(telefoneValido(v)).toBe(false);
   });

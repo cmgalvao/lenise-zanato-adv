@@ -2,6 +2,7 @@
 
 const menu = document.querySelector<HTMLDialogElement>('dialog#menu');
 let abridor: HTMLElement | null = null;
+let destinoDaPagina: HTMLElement | null = null; // seção alcançada por um link # da própria página
 
 function abrirMenu(botao: HTMLElement): void {
   if (!menu || menu.open) return;
@@ -22,12 +23,23 @@ if (menu) {
   // Esc e o botão Fechar disparam `close`; os links de âncora da própria página também fecham o menu.
   menu.addEventListener('close', () => {
     document.querySelectorAll('[data-abre-menu]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
-    abridor?.focus();
+    if (destinoDaPagina) {
+      // O link já rolou até a seção: o foco vai junto, e não volta para o botão Menu lá em cima.
+      if (!destinoDaPagina.hasAttribute('tabindex')) destinoDaPagina.setAttribute('tabindex', '-1');
+      destinoDaPagina.focus({ preventScroll: true });
+    } else {
+      abridor?.focus();
+    }
+    destinoDaPagina = null;
     abridor = null;
   });
   menu.querySelector('[data-fecha-menu]')?.addEventListener('click', () => menu.close());
   menu.addEventListener('click', (evento) => {
-    if ((evento.target as Element).closest('a')) menu.close();
+    const link = (evento.target as Element).closest('a');
+    if (!link) return;
+    const mesmaPagina = link.pathname.replace(/\/$/, '') === location.pathname.replace(/\/$/, '');
+    destinoDaPagina = mesmaPagina && link.hash.length > 1 ? document.getElementById(decodeURIComponent(link.hash.slice(1))) : null;
+    menu.close();
   });
 
   // O foco dá a volta dentro do menu.

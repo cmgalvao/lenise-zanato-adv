@@ -4,6 +4,7 @@ export type Trilha = { nome: string; caminho: string };
 
 export const SITE = 'https://www.lenisezanatoadvocacia.com.br';
 export const ID_ESCRITORIO = `${SITE}/#escritorio`;
+export const ID_PESSOA = `${SITE}/#advogada`;
 
 const DIAS_SEMANA = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -26,7 +27,8 @@ function areaAtendida() {
 
 export function schemaPessoa(): object {
   return {
-    '@type': ['Person', 'Attorney'],
+    '@type': 'Person',
+    '@id': ID_PESSOA,
     name: escritorio.advogada,
     jobTitle: 'Advogada',
     identifier: escritorio.oab,
@@ -39,7 +41,6 @@ export function schemaPessoa(): object {
 
 export function schemaEscritorio(): object {
   const e = escritorio;
-  const pessoa = schemaPessoa();
   const mapa = e.geo
     ? `https://www.google.com/maps/search/?api=1&query=${e.geo.lat},${e.geo.lng}`
     : undefined;
@@ -73,8 +74,8 @@ export function schemaEscritorio(): object {
       : {}),
     hasMap: e.perfilGoogle ?? mapa,
     sameAs,
-    founder: pessoa,
-    employee: pessoa,
+    founder: { '@id': ID_PESSOA },
+    employee: { '@id': ID_PESSOA },
   };
 }
 

@@ -1,4 +1,5 @@
 /** Validação do formulário de contato no navegador. Sem JavaScript valem os `required` do HTML. */
+import { CHAVE_LEAD } from '../lib/lead';
 import { mensagensErro, validarFormulario } from '../lib/validacao';
 
 const form = document.querySelector<HTMLFormElement>('form[data-formulario]');
@@ -46,7 +47,15 @@ if (form) {
     });
     for (const chave of Object.keys(ordem)) limpar(chave);
     const chaves = Object.keys(ordem).filter((c) => c in erros);
-    if (!chaves.length) return; // tudo certo: o POST acontece normalmente
+    if (!chaves.length) {
+      // Tudo certo: o POST acontece normalmente. A marca diz à página /obrigado que houve um envio.
+      try {
+        sessionStorage.setItem(CHAVE_LEAD, '1');
+      } catch {
+        // Sem sessionStorage, o evento simplesmente não é enviado.
+      }
+      return;
+    }
     evento.preventDefault();
     for (const c of chaves) mostrar(c, erros[c] ?? mensagensErro[c as keyof typeof mensagensErro]);
     ordem[chaves[0]!]!.focus();
@@ -57,9 +66,9 @@ if (form) {
     ordem[chave]!.addEventListener(chave === 'aceite' ? 'change' : 'input', () => limpar(chave));
   }
 
-  // Máscara leve: (DD) 9XXXX-XXXX. Um 55 de país no começo, com 12 ou 13 dígitos, é retirado.
+  // Máscara leve: (DD) 9XXXX-XXXX. Um 0 no começo é retirado, e um 55 de país no começo, com 12 ou 13 dígitos, é retirado.
   telefone.addEventListener('input', () => {
-    let d = telefone.value.replace(/\D/g, '');
+    let d = telefone.value.replace(/\D/g, '').replace(/^0/, '');
     if ((d.length === 12 || d.length === 13) && d.startsWith('55')) d = d.slice(2);
     d = d.slice(0, 11);
     let saida = d;

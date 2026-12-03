@@ -2,6 +2,7 @@
  * Consentimento de cookies e Google Analytics 4.
  * O gtag.js só é pedido depois do "Aceitar". Sem o ID (banner ausente), nada acontece.
  */
+import { CHAVE_LEAD } from '../lib/lead';
 import { lerConsentimento, salvarConsentimento } from '../lib/consentimento';
 
 type Gtag = (...args: unknown[]) => void;
@@ -17,6 +18,19 @@ let idAtivo = '';
 let gaCarregado = false; // GA ativo (coleta permitida)
 let scriptInjetado = false;
 let leadEnviado = false;
+
+// Só um envio válido do formulário conta como lead: a marca é lida e apagada ao abrir /obrigado.
+// Recarregar, voltar ou abrir /obrigado direto não tem marca e não conta.
+const naObrigado = location.pathname.replace(/\/$/, '') === '/obrigado';
+let leadPendente = false;
+if (naObrigado) {
+  try {
+    leadPendente = sessionStorage.getItem(CHAVE_LEAD) === '1';
+    sessionStorage.removeItem(CHAVE_LEAD);
+  } catch {
+    leadPendente = false;
+  }
+}
 
 function iniciarGtag(): void {
   window.dataLayer = window.dataLayer || [];
@@ -34,8 +48,7 @@ function enviarEvento(nome: string): void {
 }
 
 function enviarLeadSeObrigado(): void {
-  if (leadEnviado || !gaCarregado) return;
-  if (location.pathname.replace(/\/$/, '') !== '/obrigado') return;
+  if (leadEnviado || !gaCarregado || !leadPendente) return;
   leadEnviado = true;
   enviarEvento('generate_lead');
 }

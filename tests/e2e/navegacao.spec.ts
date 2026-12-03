@@ -91,3 +91,27 @@ test.describe('navegação', () => {
     await expect(page.locator('footer')).toContainText('Lenise Zanato Advocacia');
   });
 });
+
+test.describe('menu do celular: foco depois de um link da própria página', () => {
+  test('um link # leva o foco para a seção de destino, e não para o botão Menu', async ({ page }, info) => {
+    test.skip(info.project.name !== 'celular', 'só no celular');
+    await page.goto('/');
+    await page.locator('[data-secao="topo"] [data-abre-menu]').click();
+    const menu = page.locator('dialog#menu');
+    await expect(menu).toBeVisible();
+    await menu.locator('a[href="/#duvidas"], a[href="#duvidas"]').click();
+    await expect(menu).toBeHidden();
+    // No WebKit o Tab não chega aos links: confere o elemento ativo, e não uma tecla.
+    await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('duvidas');
+    expect(await page.evaluate(() => document.activeElement?.hasAttribute('data-abre-menu'))).toBe(false);
+  });
+
+  test('Esc continua devolvendo o foco ao botão que abriu o menu', async ({ page }, info) => {
+    test.skip(info.project.name !== 'celular', 'só no celular');
+    await page.goto('/');
+    const botao = page.locator('[data-secao="topo"] [data-abre-menu]');
+    await botao.click();
+    await page.keyboard.press('Escape');
+    await expect(botao).toBeFocused();
+  });
+});

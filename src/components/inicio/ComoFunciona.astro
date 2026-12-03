@@ -82,7 +82,7 @@ const passos = [
     position: relative;
     display: flex;
     flex-direction: column;
-    height: 380px;
+    min-height: 380px;
     padding: 20px;
     background: var(--cream-field);
     color: var(--soil-brown);
@@ -92,12 +92,12 @@ const passos = [
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
+  /* No celular e no tablet o desenho fica no fluxo, com as mesmas medidas do desenho aprovado
+     (22% de 380 px de topo e 36% de altura): o cartão cresce com o texto, sem sobrepô-lo. */
   .desenho {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 22%;
-    height: 36%;
+    flex: none;
+    margin: 37.6px -20px -3.4px;
+    height: 136.8px;
   }
   .desenho svg {
     width: 100%;
@@ -151,7 +151,12 @@ const passos = [
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .passo {
-      height: 460px;
+      min-height: 460px;
+    }
+    .desenho {
+      margin-top: 55.2px;
+      margin-bottom: 0;
+      height: 165.6px;
     }
   }
   @media (min-width: 1001px) {
@@ -162,6 +167,15 @@ const passos = [
     }
     .passo {
       height: 100%;
+      min-height: 0;
+    }
+    .desenho {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 22%;
+      height: 36%;
+      margin: 0;
     }
   }
   /* As colunas sobem uma vez ao entrar na tela: só no desktop, com JavaScript e sem "reduzir movimento". */

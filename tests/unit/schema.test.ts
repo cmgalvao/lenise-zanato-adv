@@ -8,11 +8,20 @@ import {
   schemaServico,
   schemaWebSite,
   schemaTrilha,
+  ID_PESSOA,
 } from '../../src/lib/schema';
 import { escritorio } from '../../src/data/escritorio';
 
 describe('schemaEscritorio', () => {
   const s: any = schemaEscritorio();
+
+  it('a advogada é uma Person com @id, citada por founder e employee sem repetir o objeto', () => {
+    const p: any = schemaPessoa();
+    expect(p['@type']).toBe('Person');
+    expect(p['@id']).toBe(ID_PESSOA);
+    expect(s.founder).toEqual({ '@id': ID_PESSOA });
+    expect(s.employee).toEqual({ '@id': ID_PESSOA });
+  });
 
   it('tem os tipos LegalService e Attorney', () => {
     expect(s['@type']).toEqual(['LegalService', 'Attorney']);
@@ -41,9 +50,9 @@ describe('schemaEscritorio', () => {
     expect(s.hasMap).toContain('google.com/maps');
   });
 
-  it('liga a advogada por founder e employee', () => {
-    expect(s.founder.jobTitle).toBe('Advogada');
-    expect(s.employee.identifier).toBe('OAB/RS 96.533');
+  it('liga a advogada por founder e employee, pelo @id', () => {
+    expect(s.founder['@id']).toBe(s.employee['@id']);
+    expect(Object.keys(s.founder)).toEqual(['@id']);
   });
 });
 

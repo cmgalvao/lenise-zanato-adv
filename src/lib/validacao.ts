@@ -1,6 +1,6 @@
-/** Telefone com 10 ou 11 dígitos; o `55` do país é retirado quando sobram 12 ou 13. */
+/** Telefone com 10 ou 11 dígitos. Um `0` inicial é retirado; o `55` do país também, quando sobram 12 ou 13. */
 export function telefoneValido(valor: string): boolean {
-  let digitos = valor.replace(/\D/g, '');
+  let digitos = valor.replace(/\D/g, '').replace(/^0/, '');
   if ((digitos.length === 12 || digitos.length === 13) && digitos.startsWith('55')) digitos = digitos.slice(2);
   return digitos.length === 10 || digitos.length === 11;
 }
