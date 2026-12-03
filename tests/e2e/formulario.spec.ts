@@ -33,6 +33,22 @@ test.describe('formulário de contato', () => {
     await expect(page.locator('[data-contador]')).toContainText('3');
   });
 
+  test('select e caixa de aceite no visual do site', async ({ page }) => {
+    await page.goto('/contato');
+    const css = (sel: string, prop: string) =>
+      page.locator(sel).evaluate((e, p) => (getComputedStyle(e) as any)[p] as string, prop);
+    expect(await css('#area', 'backgroundColor')).toBe(await css('#nome', 'backgroundColor'));
+    expect(await css('#area', 'appearance')).toBe('none');
+    expect(await css('#aceite', 'appearance')).toBe('none');
+    expect(await css('#aceite', 'borderTopLeftRadius')).toBe('0px');
+    expect(await css('#aceite', 'backgroundColor')).toBe(await css('#nome', 'backgroundColor'));
+    const caixa = await page.locator('#aceite').boundingBox();
+    expect(caixa!.width).toBeGreaterThanOrEqual(24);
+    await page.locator('#aceite').check();
+    await expect(page.locator('#aceite')).toBeChecked();
+    expect(await page.locator('#aceite').evaluate((e) => e.matches(':checked'))).toBe(true);
+  });
+
   test('a barra de agendar some quando o formulário está na tela', async ({ page }, info) => {
     test.skip(info.project.name !== 'celular', 'só no celular');
     await page.goto('/contato');
