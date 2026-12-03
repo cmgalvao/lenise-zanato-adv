@@ -14,14 +14,15 @@ O repositório é a pasta do site guardada na internet. A Netlify lê o código 
 
 1. Entre no GitHub e crie um repositório novo. Escolha a opção **Private** (privado).
 2. Não marque a criação de README nem de outros arquivos.
-3. No computador, dentro da pasta do site, envie o código com os comandos que o GitHub mostra na página do repositório novo. Eles começam com `git remote add origin` e terminam com `git push`.
-4. Atualize a página do GitHub. Os arquivos devem aparecer.
+3. A branch publicada é a `main`, e ela precisa conter o site. Hoje o site está na branch `site-v1`, então junte a `site-v1` à `main` antes de enviar (`git checkout main`, depois `git merge site-v1`). Confira que a `main` tem o `package.json`.
+4. No computador, dentro da pasta do site, envie o código com os comandos que o GitHub mostra na página do repositório novo. Eles começam com `git remote add origin` e terminam com `git push`. Atenção: não rode `git branch -M main` estando em outra branch, porque isso renomeia a branch em que você está. Rode esse comando só depois de `git checkout main`.
+5. Atualize a página do GitHub. Os arquivos devem aparecer.
 
 ## 2. Criar o site na Netlify a partir do repositório
 
 1. Entre na Netlify e clique em **Add new project**, depois em **Import an existing project**.
 2. Escolha **GitHub** e autorize o acesso ao repositório do site.
-3. Selecione o repositório. A Netlify lê o arquivo `netlify.toml` e já preenche tudo: comando `npm run build`, pasta `dist` e Node 24. Não mude nada.
+3. Selecione o repositório. A Netlify lê o arquivo `netlify.toml` e já preenche tudo: comando `npm run build`, pasta `dist` e Node 24. Não mude nada. Confira que a **Production branch** (branch de produção) é `main`.
 4. Clique em **Deploy**. Em poucos minutos o site abre num endereço provisório, do tipo `NOME-DO-SITE.netlify.app`. Anote o nome do site.
 
 ## 3. Adicionar o domínio e apontar o DNS
@@ -53,18 +54,24 @@ O HTTPS é o cadeado do navegador. A Netlify emite o certificado sozinha (Let's 
 
 ## 5. Ativar o aviso do formulário por e-mail e o redirecionamento do endereço provisório
 
-**Aviso por e-mail.** O formulário da página de contato já funciona na Netlify. Falta dizer para onde avisar.
+**Ligar a detecção do formulário.** A Netlify só reconhece o formulário se a detecção estiver ligada e o site for montado de novo depois disso. Sem isso, o formulário não recebe mensagens.
 
-1. Na Netlify, abra **Forms**. Depois de o primeiro envio acontecer, o formulário de contato aparece na lista.
-2. Vá em **Site configuration**, depois **Notifications**, e **Form submission notifications**.
-3. Clique em **Add notification**, escolha **Email notification** e use o e-mail `lenisezanatoadvocacia@gmail.com`. Escolha o formulário de contato.
-4. Salve. Todas as mensagens também ficam guardadas em **Forms**, na própria Netlify.
+1. Na Netlify, abra **Forms** e clique em **Enable form detection**.
+2. Peça uma nova publicação: em **Deploys**, use **Trigger deploy**, depois **Deploy site**.
+3. Em **Forms**, confira que o formulário **contato** aparece na lista. Ele aparece depois dessa publicação, e não depois do primeiro envio.
+
+**Aviso por e-mail.** Agora falta dizer para onde avisar.
+
+1. Vá em **Site configuration**, depois **Notifications**, e **Form submission notifications**.
+2. Clique em **Add notification**, escolha **Email notification** e use o e-mail `lenisezanatoadvocacia@gmail.com`. Escolha o formulário de contato.
+3. Salve. Todas as mensagens também ficam guardadas em **Forms**, na própria Netlify.
+4. De vez em quando, olhe **Forms > Spam submissions**. O filtro da Netlify pode marcar como spam uma mensagem verdadeira, e ela não chega ao e-mail.
 
 **Redirecionar o endereço provisório.** Para quem acessar `NOME-DO-SITE.netlify.app` cair no endereço oficial:
 
 1. Abra o arquivo `netlify.toml`.
 2. Perto do começo há um bloco de redirecionamento com `#` no início de cada linha, com `NOME-DO-SITE` no meio. Tire os `#` e troque `NOME-DO-SITE` pelo nome real do site.
-3. Salve, envie para o GitHub (`git push`) e espere a Netlify publicar de novo.
+3. Salve e envie para o GitHub com três comandos, nesta ordem: `git add -A`, `git commit -m "Ativa o redirecionamento do endereço provisório"` e `git push`. Sem o `git add` e o `git commit`, o `git push` responde "Everything up-to-date" e nada muda no site. Outro caminho: editar o arquivo direto no site do GitHub (ícone do lápis), que já faz o commit ao salvar. Depois espere a Netlify publicar de novo.
 
 ## 6. Verificar o Search Console e enviar o sitemap
 
@@ -83,6 +90,7 @@ O ID do GA4 parece com `G-XXXXXXXXXX`. Sem ele, o site não mede visitas. Ele ta
 1. Na Netlify, abra **Site configuration**, depois **Environment variables**.
 2. Clique em **Add a variable** e crie uma variável chamada `PUBLIC_GA4_ID`, com o ID como valor.
 3. Salve e peça uma nova publicação: em **Deploys**, use **Trigger deploy**, depois **Deploy site**. O ID só entra no site quando ele é montado de novo, então esta nova publicação é obrigatória.
+4. No Google Analytics, deixe o **Google Signals** desligado. A política de segurança do site (CSP) não libera os endereços que ele usa, e os dados dele seriam bloqueados.
 
 Faça este passo antes de divulgar o site.
 
@@ -91,7 +99,7 @@ Faça este passo antes de divulgar o site.
 1. No perfil da empresa no Google (Google Meu Negócio), coloque `https://www.lenisezanatoadvocacia.com.br` como site.
 2. Copie o link do perfil.
 3. No código, abra `src/data/escritorio.ts`, procure `perfilGoogle` e troque `null` pelo link, entre aspas.
-4. Salve, envie para o GitHub e espere a Netlify publicar de novo. O mapa e o botão "Como chegar" passam a abrir o perfil.
+4. Salve e envie para o GitHub com `git add -A`, `git commit -m "Adiciona o link do perfil do Google"` e `git push` (ou edite o arquivo pelo editor do próprio GitHub, que já faz o commit). Espere a Netlify publicar de novo. O mapa e o botão "Como chegar" passam a abrir o perfil.
 
 ## Como conferir depois de publicar
 
@@ -100,6 +108,8 @@ Faça este passo antes de divulgar o site.
 - O endereço `NOME-DO-SITE.netlify.app` leva para o endereço oficial (se você ativou o redirecionamento).
 - Uma mensagem de teste enviada pelo formulário chega no e-mail e aparece em **Forms** na Netlify.
 - O aviso de cookies aparece na primeira visita, e o botão "Preferências de cookies" aparece no rodapé.
+- As páginas internas abrem: `/areas` e `/areas/familia`.
+- Em **Forms**, olhe a pasta **Spam submissions** da Netlify e o limite mensal de envios do plano.
 - Um endereço que não existe, como `/teste-qualquer`, mostra a página 404 do site.
 - Os cabeçalhos de segurança estão ativos. Cole o endereço do site em `securityheaders.com`. A nota deve ser boa (A ou A+).
 
