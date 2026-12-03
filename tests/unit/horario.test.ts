@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { estadoAtendimento, textoAtendimento } from '../../src/lib/horario';
 
 const d = (s: string) => new Date(s);
@@ -76,5 +76,41 @@ describe('textoAtendimento', () => {
     expect(textoAtendimento({ dias: [1, 3, 5], turnos: [{ inicio: '08:30', fim: '12:00' }] })).toBe(
       'Segunda, quarta e sexta, das 8h30 às 12h',
     );
+  });
+});
+
+describe('dia da semana sem depender de texto de idioma', () => {
+  it('domingo à noite em Brasília ainda é domingo, mesmo já sendo segunda em UTC', () => {
+    // 2026-12-07T02:59Z = domingo 6 de dezembro, 23:59 em Brasília
+    expect(estadoAtendimento(d('2026-12-07T02:59:00Z')).tipo).toBe('fechado');
+    // 2026-12-07T03:00Z = segunda, 00:00 em Brasília
+    expect(estadoAtendimento(d('2026-12-07T03:00:00Z')).tipo).toBe('antes');
+  });
+
+  it('sexta à noite fecha e o sábado e o domingo ficam fechados o dia todo', () => {
+    expect(estadoAtendimento(d('2026-12-11T20:30:00Z')).tipo).toBe('fechado'); // sexta 17:30
+    expect(estadoAtendimento(d('2026-12-12T14:00:00Z')).tipo).toBe('fechado'); // sábado 11:00
+    expect(estadoAtendimento(d('2026-12-13T14:00:00Z')).tipo).toBe('fechado'); // domingo 11:00
+  });
+
+  it('funciona na virada do ano', () => {
+    expect(estadoAtendimento(d('2027-01-01T14:00:00Z')).tipo).toBe('aberto'); // sexta 11:00
+    expect(estadoAtendimento(d('2027-01-01T02:00:00Z')).tipo).toBe('fechado'); // quinta 23:00
+  });
+
+  it('não lê o nome do dia: abreviação ilegível não muda o resultado', () => {
+    const original = Intl.DateTimeFormat.prototype.formatToParts;
+    const espia = vi.spyOn(Intl.DateTimeFormat.prototype, 'formatToParts').mockImplementation(function (
+      this: Intl.DateTimeFormat,
+      data?: Date | number,
+    ) {
+      return original.call(this, data).map((p) => (p.type === 'weekday' ? { ...p, value: '???' } : p));
+    });
+    try {
+      expect(estadoAtendimento(d('2026-12-07T14:00:00Z')).tipo).toBe('aberto');
+      expect(estadoAtendimento(d('2026-12-12T14:00:00Z')).tipo).toBe('fechado');
+    } finally {
+      espia.mockRestore();
+    }
   });
 });

@@ -2,7 +2,7 @@
 import Icone from '../Icone.astro';
 import { escritorio } from '../../data/escritorio';
 import { hrefAgendar } from '../../data/menu';
-import { textoAtendimento } from '../../lib/horario';
+import Relogio from '../Relogio.astro';
 ---
 
 {/* A lista de Contatos fica uma vez só, no rodapé, logo abaixo desta seção. */}
@@ -15,8 +15,7 @@ import { textoAtendimento } from '../../lib/horario';
     <a class="txtlink" href={`mailto:${escritorio.email}`} data-evento="clique_email">Prefiro enviar um e-mail</a>
     <a class="txtlink" href={escritorio.linkWhatsApp} target="_blank" rel="noopener" data-evento="clique_whatsapp">Prefiro falar pelo WhatsApp</a>
   </div>
-  {/* Lugar do relógio: a Tarefa 8 troca pelo componente Relogio. */}
-  <div class="relogio" data-relogio><span>{textoAtendimento()}</span></div>
+  <div class="relogio-bloco"><Relogio tema="verde" /></div>
   <p class="mast2" aria-hidden="true" data-nome-gigante>Lenise Zanato</p>
 </section>
 
@@ -42,15 +41,10 @@ import { textoAtendimento } from '../../lib/horario';
     align-items: center;
     min-height: 44px;
   }
-  .relogio {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  .relogio-bloco {
     margin-top: 40px;
     padding-top: 16px;
     border-top: 1px solid var(--rule);
-    font-size: 14px;
-    line-height: 20px;
   }
   /* O nome gigante em Warm Dust fecha a página, como na demonstração. É só desenho. */
   .mast2 {
@@ -93,7 +87,7 @@ import { textoAtendimento } from '../../lib/horario';
     .acoes {
       grid-column: 1 / 9;
     }
-    .relogio {
+    .relogio-bloco {
       grid-column: 9 / 13;
       margin-top: 56px;
     }

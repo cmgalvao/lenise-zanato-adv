@@ -139,15 +139,6 @@ test.describe('página inicial', () => {
     await expect(numero).toHaveAttribute('rel', 'noopener');
   });
 
-  test('horário no lugar do relógio, sem dizer se está aberto ou fechado', async ({ page }) => {
-    const relogios = page.locator('[data-relogio]');
-    await expect(relogios).toHaveCount(2);
-    for (const relogio of await relogios.all()) {
-      await expect(relogio).toContainText(HORARIO);
-      await expect(relogio).not.toContainText(/aberto|fechado/i);
-    }
-  });
-
   test('declaração em Cream Field, com o fio do labirinto', async ({ page }) => {
     const declaracao = page.locator('[data-secao=declaracao]');
     await expect(declaracao).toHaveCSS('background-color', 'rgb(245, 236, 216)');
@@ -225,7 +216,7 @@ test.describe('página inicial', () => {
 
   test('áreas de toque de 44 px', async ({ page }) => {
     const alvos = page.locator(
-      'main summary, main .botao, main .acoes a, main .area a, [data-secao="topo"] a:visible, [data-secao="topo"] button:visible',
+      'main summary, main .botao, main .acoes a, main .area a, main .whatsapp a, main .cabeca a, [data-secao="topo"] a:visible, [data-secao="topo"] button:visible',
     );
     const total = await alvos.count();
     expect(total).toBeGreaterThan(10);
@@ -248,6 +239,17 @@ test.describe('página inicial', () => {
 
 test.describe('página inicial sem JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+
+  test('sem JavaScript o relógio mostra só o horário por extenso, sem dizer se está aberto', async ({ page }) => {
+    await page.goto('/');
+    const relogios = page.locator('[data-relogio]');
+    await expect(relogios).toHaveCount(2);
+    for (const relogio of await relogios.all()) {
+      await expect(relogio.locator('[data-mensagem]')).toHaveText(HORARIO);
+      expect(await relogio.evaluate((el) => (el as HTMLElement).innerText)).not.toMatch(/aberto|fechado|agora|--:--/i);
+      await expect(relogio.locator('[data-hora]')).toBeHidden();
+    }
+  });
 
   test('o nome gigante aparece e as listas abrem com um clique', async ({ page }) => {
     await page.goto('/');

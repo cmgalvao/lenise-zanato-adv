@@ -11,13 +11,13 @@ const FUSO = 'America/Sao_Paulo';
 
 const formatador = new Intl.DateTimeFormat('pt-BR', {
   timeZone: FUSO,
-  weekday: 'short',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
   hour: '2-digit',
   minute: '2-digit',
   hourCycle: 'h23',
 });
-
-const DIAS: Record<string, number> = { dom: 0, seg: 1, ter: 2, qua: 3, qui: 4, sex: 5, 'sáb': 6, sab: 6 };
 
 function minutos(hhmm: string): number {
   const [h, m] = hhmm.split(':').map(Number);
@@ -47,10 +47,9 @@ export function textoAtendimento(atendimento: Escritorio['atendimento'] = escrit
 }
 
 export function estadoAtendimento(agora: Date): EstadoAtendimento {
-  const partes = Object.fromEntries(
-    formatador.formatToParts(agora).map((p) => [p.type, p.value.replace('.', '').toLowerCase()]),
-  );
-  const dia = DIAS[partes.weekday];
+  const partes = Object.fromEntries(formatador.formatToParts(agora).map((p) => [p.type, p.value]));
+  // O dia da semana vem da data de Brasília (ano, mês e dia), não do nome do dia, que depende do idioma do aparelho.
+  const dia = new Date(Date.UTC(Number(partes.year), Number(partes.month) - 1, Number(partes.day))).getUTCDay();
   const hora = `${partes.hour}:${partes.minute}`;
   const agoraMin = minutos(hora);
 

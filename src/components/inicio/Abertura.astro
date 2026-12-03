@@ -2,7 +2,7 @@
 import Icone from '../Icone.astro';
 import { escritorio } from '../../data/escritorio';
 import { hrefAgendar } from '../../data/menu';
-import { textoAtendimento } from '../../lib/horario';
+import Relogio from '../Relogio.astro';
 
 const { endereco: e } = escritorio;
 ---
@@ -28,8 +28,7 @@ const { endereco: e } = escritorio;
     <p class="onde">
       Atendimento presencial em {e.cidade}/{e.uf} e online, para pessoas, famílias e pequenos negócios.
     </p>
-    {/* Lugar do relógio: a Tarefa 8 troca pelo componente Relogio. */}
-    <div class="relogio" data-relogio><span>{textoAtendimento()}</span></div>
+    <Relogio tema="verde" />
   </div>
 </section>
 
@@ -71,6 +70,10 @@ const { endereco: e } = escritorio;
     line-height: 23px;
   }
   .whatsapp a {
+    /* Área de toque de 47 px de altura, sem mudar o desenho nem o espaço da linha. */
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
     font-weight: 600;
     text-underline-offset: 4px;
   }
@@ -81,13 +84,6 @@ const { endereco: e } = escritorio;
   }
   .onde {
     max-width: 24ch;
-  }
-  .relogio {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 14px;
-    line-height: 20px;
   }
 
   @media (min-width: 641px) {

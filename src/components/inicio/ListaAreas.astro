@@ -48,6 +48,12 @@ const textos = Object.fromEntries(registros.map((r) => [r.id, r.data]));
     max-width: 32ch;
     margin-top: 24px;
   }
+  .cabeca p a {
+    /* Área de toque de 47 px de altura, sem mudar o desenho nem o espaço da linha. */
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
   .lista {
     margin-top: 40px;
     border-top: 1px solid var(--ink);

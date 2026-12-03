@@ -1,6 +1,6 @@
 ---
-// Fio do labirinto, da "Situação" à "Solução". Por enquanto fica parado; a Tarefa 8 o endireita com a rolagem.
-const LABIRINTO = 'M0 60 H40 V20 H90 V100 H60 V75 H130 V30 H170 V90 H210 V60 H600';
+// Fio do labirinto, da "Situação" à "Solução". src/scripts/labirinto.ts o endireita com a rolagem.
+import { LABIRINTO } from '../../lib/labirinto';
 ---
 
 <section class="declaracao light" data-secao="declaracao">
@@ -19,6 +19,10 @@ const LABIRINTO = 'M0 60 H40 V20 H90 V100 H60 V75 H130 V30 H170 V90 H210 V60 H60
     <span class="ate">Solução</span>
   </div>
 </section>
+
+<script>
+  import '../../scripts/labirinto.ts';
+</script>
 
 <style>
   /* Fundo claro (Cream Field), texto em Soil Brown e o itálico em Verde Oliva. Nada de laranja aqui. */

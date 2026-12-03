@@ -1,0 +1,147 @@
+---
+/**
+ * Relógio de atendimento com a régua do dia (horário de Brasília).
+ * Sem JavaScript só aparece o horário por extenso; com JavaScript, src/scripts/relogio.ts preenche a hora, a
+ * mensagem e a posição do marcador, e repete a cada 30 s. O relógio não conhece feriados.
+ */
+import { escritorio } from '../data/escritorio';
+import { textoAtendimento } from '../lib/horario';
+
+interface Props {
+  tema?: 'verde';
+}
+const { tema = 'verde' } = Astro.props;
+
+const { endereco, atendimento } = escritorio;
+const paraMinutos = (hhmm: string) => {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h * 60 + m;
+};
+const falado = (hhmm: string) => {
+  const [h, m] = hhmm.split(':').map(Number);
+  return m === 0 ? `${h}h` : `${h}h${String(m).padStart(2, '0')}`;
+};
+
+const turnos = atendimento.turnos;
+const abre = paraMinutos(turnos[0].inicio);
+const fecha = paraMinutos(turnos[turnos.length - 1].fim);
+const pct = (min: number) => `${(((min - abre) / (fecha - abre)) * 100).toFixed(3)}%`;
+const trechos = turnos.map((t) => ({
+  esquerda: pct(paraMinutos(t.inicio)),
+  largura: `${(((paraMinutos(t.fim) - paraMinutos(t.inicio)) / (fecha - abre)) * 100).toFixed(3)}%`,
+}));
+const almoco = turnos.slice(1).map((t, i) => ({
+  esquerda: pct(paraMinutos(turnos[i].fim)),
+  largura: `${(((paraMinutos(t.inicio) - paraMinutos(turnos[i].fim)) / (fecha - abre)) * 100).toFixed(3)}%`,
+}));
+const marcas = [
+  { rotulo: falado(turnos[0].inicio), esquerda: '0%', lado: 'inicio' },
+  ...turnos.slice(1).flatMap((t, i) => [
+    { rotulo: falado(turnos[i].fim), esquerda: pct(paraMinutos(turnos[i].fim)), lado: 'fim' },
+    { rotulo: falado(t.inicio), esquerda: pct(paraMinutos(t.inicio)), lado: 'inicio' },
+  ]),
+  { rotulo: falado(turnos[turnos.length - 1].fim), esquerda: '100%', lado: 'fim' },
+];
+---
+
+<div class="relogio" data-relogio data-tema={tema}>
+  <span class="agora">Agora em {endereco.cidade}/{endereco.uf}</span>
+  <b class="hora agora"><span class="ponto" aria-hidden="true"></span><span data-hora>--:--</span></b>
+  <span class="mensagem" data-mensagem aria-live="polite">{textoAtendimento()}</span>
+  <div class="regua" aria-hidden="true">
+    {trechos.map((t) => <i class="trecho" style={`left:${t.esquerda};width:${t.largura}`} />)}
+    {almoco.map((t) => <i class="almoco" style={`left:${t.esquerda};width:${t.largura}`} />)}
+    <i class="marcador" data-marcador hidden></i>
+    {marcas.map((m) => <span class={`marca ${m.lado}`} style={`left:${m.esquerda}`}>{m.rotulo}</span>)}
+  </div>
+</div>
+
+<script>
+  import '../scripts/relogio.ts';
+</script>
+
+<style>
+  .relogio {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .hora {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  /* A hora e o "Agora em" só aparecem quando o script os preenche. Sem script, só o horário por extenso. */
+  .agora {
+    display: none;
+  }
+  .ponto {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    background: var(--dry-grass);
+  }
+  [data-estado='aberto'] .ponto {
+    background: var(--accent);
+  }
+  .mensagem {
+    min-height: 40px;
+  }
+
+  /* A régua: 8h às 17h30 numa linha. Trechos de atendimento em creme, almoço tracejado, agora em laranja. */
+  .regua {
+    position: relative;
+    height: 40px;
+    margin-top: 12px;
+  }
+  .trecho,
+  .almoco {
+    position: absolute;
+    top: 8px;
+  }
+  .trecho {
+    height: 4px;
+    background: var(--cream-field);
+  }
+  .almoco {
+    height: 0;
+    border-top: 2px dashed var(--dry-grass);
+  }
+  .marcador {
+    position: absolute;
+    top: 0;
+    width: 3px;
+    height: 20px;
+    margin-left: -1.5px;
+    background: var(--accent);
+  }
+  .marcador[hidden] {
+    display: none;
+  }
+  .marca {
+    position: absolute;
+    top: 24px;
+    font-size: 12px;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .marca.fim {
+    transform: translateX(-100%);
+  }
+
+  @media (scripting: enabled) {
+    .agora {
+      display: inline;
+      visibility: hidden;
+    }
+    .relogio[data-ativo] .agora {
+      visibility: visible;
+    }
+    .hora.agora {
+      display: block;
+    }
+  }
+</style>
