@@ -143,7 +143,7 @@ test.describe('página inicial', () => {
     const declaracao = page.locator('[data-secao=declaracao]');
     await expect(declaracao).toHaveCSS('background-color', 'rgb(245, 236, 216)');
     await expect(declaracao).toHaveCSS('color', 'rgb(74, 52, 40)');
-    await expect(declaracao.locator('em').first()).toHaveCSS('color', 'rgb(51, 66, 31)');
+    await expect(declaracao.locator('em').first()).toHaveCSS('color', 'rgb(30, 58, 47)');
     await expect(declaracao.locator('[data-labirinto]')).toHaveCount(1);
     await expect(declaracao.getByText('Situação', { exact: true })).toBeVisible();
     await expect(declaracao.getByText('Solução', { exact: true })).toBeVisible();

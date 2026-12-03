@@ -71,7 +71,7 @@ describe('SEO sobre o dist', () => {
     expect(d.querySelector('link[rel="icon"][href="/favicon.ico"]')).toBeTruthy();
     expect(d.querySelector('link[rel="apple-touch-icon"][href="/apple-touch-icon.png"]')).toBeTruthy();
     expect(d.querySelector('link[rel="manifest"][href="/site.webmanifest"]')).toBeTruthy();
-    expect(d.querySelector('meta[name="theme-color"]')!.getAttribute('content')).toBe('#33421f');
+    expect(d.querySelector('meta[name="theme-color"]')!.getAttribute('content')).toBe('#1e3a2f');
   });
 
   test('o sitemap lista exatamente 9 URLs, sem obrigado nem 404', () => {

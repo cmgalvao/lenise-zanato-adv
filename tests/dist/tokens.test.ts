@@ -23,7 +23,7 @@ describe('tokens de cor e tipografia no CSS embutido', () => {
   });
 
   test.each(paginas.map((p) => [p.nome, p.html] as const))('%s declara as variáveis uma vez só, antes do primeiro uso', (_nome, html) => {
-    for (const variavel of ['--verde-oliva', '--soil-brown', '--font-sans']) {
+    for (const variavel of ['--verde-floresta', '--soil-brown', '--font-sans']) {
       const declaracoes = [...html.matchAll(new RegExp(`${variavel}\s*:`, 'g'))];
       expect(declaracoes, variavel).toHaveLength(1);
       const uso = html.indexOf(`var(${variavel})`);

@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OLIVA = '#33421f';
+const VERDE = '#1e3a2f';
 const CREME = '#f5ecd8';
 const LARANJA = '#ff5614';
 
@@ -18,7 +18,7 @@ const LENISE_L = 323.1; // largura de "Lenise" nas unidades do logotipo
 const LENISE_A = 92.4;
 
 // Desenho pequeno (16 a 32 px): só o fio, com o quadrado laranja na ponta. Grade de 32.
-export const svgPequeno = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" fill="${OLIVA}"/><rect x="4" y="18" width="16" height="4" fill="${CREME}"/><rect x="20" y="16" width="8" height="8" fill="${LARANJA}"/></svg>\n`;
+export const svgPequeno = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" fill="${VERDE}"/><rect x="4" y="18" width="16" height="4" fill="${CREME}"/><rect x="20" y="16" width="8" height="8" fill="${LARANJA}"/></svg>\n`;
 
 // Desenho grande (48 px em diante): "Lenise" acima do fio. Grade de 512.
 const larguraNome = 380;
@@ -28,7 +28,7 @@ const xNome = 48;
 const yFio = 348; // o fio fica na parte baixa, como a linha ADVOCACIA no logotipo
 const espessura = 12;
 const yNome = yFio - 96 - nomeA; // folga entre o nome e o fio
-export const svgGrande = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" fill="${OLIVA}"/><g transform="translate(${xNome} ${yNome.toFixed(2)}) scale(${esc.toFixed(5)}) translate(${tx} ${ty})"><path fill="${CREME}" d="${lenise}"/></g><rect x="${xNome}" y="${yFio - espessura / 2}" width="${512 - 2 * xNome - 40}" height="${espessura}" fill="${CREME}"/><rect x="${512 - xNome - 40}" y="${yFio - 20}" width="40" height="40" fill="${LARANJA}"/></svg>\n`;
+export const svgGrande = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" fill="${VERDE}"/><g transform="translate(${xNome} ${yNome.toFixed(2)}) scale(${esc.toFixed(5)}) translate(${tx} ${ty})"><path fill="${CREME}" d="${lenise}"/></g><rect x="${xNome}" y="${yFio - espessura / 2}" width="${512 - 2 * xNome - 40}" height="${espessura}" fill="${CREME}"/><rect x="${512 - xNome - 40}" y="${yFio - 20}" width="40" height="40" fill="${LARANJA}"/></svg>\n`;
 
 function ico(png32) {
   const cab = Buffer.alloc(22);
@@ -60,8 +60,8 @@ writeFileSync(
     short_name: 'Lenise Zanato',
     start_url: '/',
     display: 'browser',
-    theme_color: OLIVA,
-    background_color: OLIVA,
+    theme_color: VERDE,
+    background_color: VERDE,
     icons: [
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },

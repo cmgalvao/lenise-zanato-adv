@@ -3,8 +3,8 @@
   "short_name": "Lenise Zanato",
   "start_url": "/",
   "display": "browser",
-  "theme_color": "#33421f",
-  "background_color": "#33421f",
+  "theme_color": "#1e3a2f",
+  "background_color": "#1e3a2f",
   "icons": [
     {
       "src": "/icon-192.png",

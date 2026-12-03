@@ -1,6 +1,6 @@
 :root {
   /* Paleta oficial. O branco serve só para o texto sobre o laranja. */
-  --verde-oliva: #33421f;
+  --verde-floresta: #1e3a2f;
   --dry-grass: #aaa77a;
   --warm-dust: #d8c6a5;
   --cream-field: #f5ecd8;
@@ -9,8 +9,8 @@
   --marfim: #f5f0e7;
   --branco: #ffffff;
 
-  /* Contexto padrão: 60% Verde Oliva no fundo, texto em Cream Field. */
-  --surface: var(--verde-oliva);
+  /* Contexto padrão: 60% Verde Floresta no fundo, texto em Cream Field. */
+  --surface: var(--verde-floresta);
   --ink: var(--cream-field);
   --accent: var(--laranja-vivo);
   --rule: rgba(245, 236, 216, 0.28);
