@@ -5,9 +5,9 @@ import { parse } from 'yaml';
 import { escritorio } from '../../src/data/escritorio';
 
 const RAIZ = join(__dirname, '..', '..', 'src', 'content');
-const OFICIAL = join(
-  'G:/Meu Drive/PROJETOS/2026-2027 SITES/LZ ADVOCACIA - LENISE ZANATO/Textos/Textos_Areas_Atuacao.txt',
-);
+// A fixture espelha, byte a byte, Textos/Textos_Areas_Atuacao.txt do Drive do projeto.
+// Para atualizar: copie o arquivo do Drive por cima de tests/fixtures/textos-areas-oficiais.txt.
+const OFICIAL = join(__dirname, '..', 'fixtures', 'textos-areas-oficiais.txt');
 
 function ler(arquivo: string): { dados: any; corpo: string; bruto: string } {
   const bruto = readFileSync(arquivo, 'utf8').replace(/\r\n/g, '\n');
