@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const RETA = 'M0 60 H40 V60 H90 V60 H90 V60 H130 V60 H170 V60 H210 V60 H600';
-const LARANJA = 'rgb(255, 86, 20)';
+const DESTAQUE = 'rgb(217, 178, 111)';
 
 async function abrirEm(page: Page, instante: string) {
   await page.clock.setFixedTime(new Date(instante));
@@ -18,34 +18,34 @@ test.describe('relógio com a régua', () => {
     await expect(relogio.locator('[data-marcador]')).toBeVisible();
   });
 
-  test('aberto: ponto laranja, marcador na posição certa, os dois relógios iguais', async ({ page }) => {
+  test('aberto: ponto de destaque, marcador na posição certa, os dois relógios iguais', async ({ page }) => {
     await abrirEm(page, '2026-12-07T16:45:00Z'); // 13:45 em Brasília
     const relogios = page.locator('[data-relogio]');
     await expect(relogios).toHaveCount(2);
     for (const relogio of await relogios.all()) {
       await expect(relogio.locator('[data-mensagem]')).toHaveText('Atendimento aberto agora, até as 17h30.');
       await expect(relogio.locator('[data-hora]')).toHaveText('13:45');
-      await expect(relogio.locator('.ponto')).toHaveCSS('background-color', LARANJA);
+      await expect(relogio.locator('.ponto')).toHaveCSS('background-color', DESTAQUE);
       const esquerda = await relogio.locator('[data-marcador]').evaluate((el) => (el as HTMLElement).style.left);
       expect(parseFloat(esquerda)).toBeCloseTo((345 / 570) * 100, 1);
     }
   });
 
-  test('fechado: sem laranja e sem marcador', async ({ page }) => {
+  test('fechado: sem destaque e sem marcador', async ({ page }) => {
     await abrirEm(page, '2026-12-06T16:00:00Z'); // domingo
     const relogio = page.locator('[data-relogio]').first();
     await expect(relogio.locator('[data-mensagem]')).toHaveText(
       'Fora do horário. Deixe sua mensagem e retorno no próximo dia útil.',
     );
-    await expect(relogio.locator('.ponto')).not.toHaveCSS('background-color', LARANJA);
+    await expect(relogio.locator('.ponto')).not.toHaveCSS('background-color', DESTAQUE);
     await expect(relogio.locator('[data-marcador]')).toBeHidden();
   });
 
-  test('antes das 8h: mensagem de abertura, sem laranja', async ({ page }) => {
+  test('antes das 8h: mensagem de abertura, sem destaque', async ({ page }) => {
     await abrirEm(page, '2026-12-07T10:00:00Z'); // 07:00
     const relogio = page.locator('[data-relogio]').first();
     await expect(relogio.locator('[data-mensagem]')).toHaveText('O atendimento começa às 8h.');
-    await expect(relogio.locator('.ponto')).not.toHaveCSS('background-color', LARANJA);
+    await expect(relogio.locator('.ponto')).not.toHaveCSS('background-color', DESTAQUE);
     await expect(relogio.locator('[data-marcador]')).toBeHidden();
   });
 

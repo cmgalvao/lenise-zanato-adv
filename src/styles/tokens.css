@@ -1,18 +1,17 @@
 :root {
-  /* Paleta oficial. O branco serve só para o texto sobre o laranja. */
+  /* Paleta oficial. O destaque (10%) leva texto em Verde Floresta. */
   --verde-floresta: #1e3a2f;
   --dry-grass: #aaa77a;
   --warm-dust: #d8c6a5;
   --cream-field: #f5ecd8;
   --soil-brown: #4a3428;
-  --laranja-vivo: #ff5614;
+  --destaque: #d9b26f;
   --marfim: #f5f0e7;
-  --branco: #ffffff;
 
   /* Contexto padrão: 60% Verde Floresta no fundo, texto em Cream Field. */
   --surface: var(--verde-floresta);
   --ink: var(--cream-field);
-  --accent: var(--laranja-vivo);
+  --accent: var(--destaque);
   --rule: rgba(245, 236, 216, 0.28);
   --deep: var(--soil-brown);
   --line: var(--cream-field);

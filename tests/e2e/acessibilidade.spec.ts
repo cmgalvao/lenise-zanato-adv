@@ -15,12 +15,6 @@ const ROTAS = [
   '/pagina-inexistente', // o preview serve dist/404.html
 ];
 
-// Exceção registrada por decisão da cliente (3/12/2026): texto branco de 19 px e peso 600 sobre o laranja
-// #ff5614 (3,18:1) fica como está. O axe só considera "grande" o texto a partir de 18,66 px com peso 700.
-// A cliente viu as alternativas (peso 700; laranja mais escuro #D4400A) e manteve o visual aprovado.
-// Está registrada em docs/boas-praticas.md (item 27) e em docs/lighthouse.md.
-const LARANJA_COM_BRANCO = /foreground color: #ffffff, background color: #ff5614/;
-
 async function violacoesGraves(page: Page) {
   const resultado = await new AxeBuilder({ page }).analyze();
   return resultado.violations
@@ -29,7 +23,6 @@ async function violacoesGraves(page: Page) {
       id: v.id,
       impacto: v.impact,
       alvos: v.nodes
-        .filter((n) => !(v.id === 'color-contrast' && LARANJA_COM_BRANCO.test(n.failureSummary ?? '')))
         .map((n) => ({ alvo: n.target, resumo: n.failureSummary })),
     }))
     .filter((v) => v.alvos.length > 0);

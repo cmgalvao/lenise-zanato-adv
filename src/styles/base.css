@@ -91,7 +91,7 @@ main [id] {
   line-height: 1.1;
 }
 
-/* Botão laranja, sempre sobre o verde. No celular ocupa a largura toda; maior, ganha o fio reto do logotipo à direita. */
+/* Botão de destaque, sempre sobre o verde. No celular ocupa a largura toda; maior, ganha o fio reto do logotipo à direita. */
 .botao {
   position: relative;
   display: flex;
@@ -102,7 +102,7 @@ main [id] {
   min-height: 44px;
   padding: 18px 30px;
   background: var(--accent);
-  color: var(--branco);
+  color: var(--verde-floresta);
   font-size: 19px;
   line-height: 24px;
   font-weight: 600;

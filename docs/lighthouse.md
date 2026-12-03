@@ -63,6 +63,6 @@ O TBT de laboratório ficou entre 260 ms e 1.730 ms, acima dos 200 ms combinados
 
 ## Outras notas dos relatórios
 
-- **Acessibilidade (96 a 97):** a única falha é o contraste do texto branco de 19 px, peso 600, sobre o laranja `#ff5614` (3,18 para 1; o Lighthouse e o axe pedem 4,5 para 1 para esse tamanho). Decisão da cliente em 3/12/2026: o botão fica como está (a cliente viu as alternativas, peso 700 e laranja `#D4400A`, e manteve o visual aprovado). Aparece em "Agendar consulta", "Como chegar" e "Aceitar" (banner de cookies).
+- **Acessibilidade (96 a 97):** medido quando o destaque ainda era o laranja `#ff5614`, cujo texto branco de 19 px dava 3,18 para 1. Em 3/12/2026 o destaque passou a `#D9B26F` com texto em Verde Floresta (6,20 para 1), então essa falha deixa de existir. Os números desta página vêm da medição anterior e precisam ser refeitos depois da publicação oficial.
 - **SEO 66 em `/obrigado` e na 404:** esperado. As duas páginas têm `noindex` de propósito (a de obrigado é só de confirmação e a 404 não deve entrar no Google), e o Lighthouse desconta "página impedida de ser indexada".
 - **Boas práticas 100** em todas as rotas.

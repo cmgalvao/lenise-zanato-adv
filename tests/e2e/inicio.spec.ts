@@ -149,12 +149,12 @@ test.describe('página inicial', () => {
     await expect(declaracao.getByText('Solução', { exact: true })).toBeVisible();
   });
 
-  test('sem bloco laranja: nada com fundo laranja passa de 80 px de altura', async ({ page }) => {
+  test('sem bloco de destaque: nada com fundo na cor de destaque passa de 80 px de altura', async ({ page }) => {
     const altos = await page.evaluate(() =>
       [...document.querySelectorAll('*')]
         .filter(
           (el) =>
-            getComputedStyle(el).backgroundColor === 'rgb(255, 86, 20)' && el.getBoundingClientRect().height > 80,
+            getComputedStyle(el).backgroundColor === 'rgb(217, 178, 111)' && el.getBoundingClientRect().height > 80,
         )
         .map((el) => el.outerHTML.slice(0, 120)),
     );
