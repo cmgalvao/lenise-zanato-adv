@@ -36,10 +36,14 @@ As mensagens do formulário são guardadas pelo tempo necessário para responder
 
 Pela LGPD, você pode pedir:
 
-- a confirmação de que os seus dados são tratados e o acesso a eles;
-- a correção de dados incompletos ou desatualizados;
-- a exclusão de dados tratados com base no seu consentimento;
+- a confirmação de que os seus dados são tratados;
+- o acesso a eles;
+- a correção de dados incompletos, inexatos ou desatualizados;
+- a anonimização, o bloqueio ou a eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei;
+- a portabilidade dos dados a outro fornecedor de serviço;
+- a eliminação dos dados tratados com base no seu consentimento;
 - informações sobre com quem os dados são compartilhados;
+- informações sobre a possibilidade de não dar o consentimento e sobre as consequências dessa escolha;
 - a revogação do consentimento, a qualquer momento.
 
 Para isso, escreva para lenisezanatoadvocacia@gmail.com. Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).

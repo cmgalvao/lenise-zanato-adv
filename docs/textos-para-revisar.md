@@ -118,7 +118,7 @@ Direito Trabalhista em Frederico Westphalen/RS: orientação a empregados e empr
 
 **Dúvidas**
 
-- **Qual é o prazo para entrar com uma reclamação trabalhista?** Em regra, o prazo é de dois anos depois do fim do contrato de trabalho, e podem ser cobrados os direitos dos últimos cinco anos desse período. Como há exceções, vale conversar sobre o caso o quanto antes.
+- **Qual é o prazo para entrar com uma reclamação trabalhista?** Em regra, há dois anos depois do fim do contrato de trabalho para entrar com a ação, e ela pode cobrar os direitos dos últimos cinco anos, contados da data em que a ação é proposta. Como há exceções, vale conversar sobre o caso o quanto antes.
 - **Posso pedir direitos de um trabalho sem carteira assinada?** Sim, é possível pedir o reconhecimento do vínculo de emprego e os direitos decorrentes dele. Mensagens, fotos, testemunhas e outros registros ajudam a mostrar como o trabalho era feito.
 - **Atendem também empregadores?** Sim. A orientação serve a quem emprega e a quem trabalha, e pode incluir a análise de contratos, rescisões e acordos, com o objetivo de agir de acordo com a legislação.
 
@@ -165,10 +165,14 @@ As mensagens do formulário são guardadas pelo tempo necessário para responder
 
 Pela LGPD, você pode pedir:
 
-- a confirmação de que os seus dados são tratados e o acesso a eles;
-- a correção de dados incompletos ou desatualizados;
-- a exclusão de dados tratados com base no seu consentimento;
+- a confirmação de que os seus dados são tratados;
+- o acesso a eles;
+- a correção de dados incompletos, inexatos ou desatualizados;
+- a anonimização, o bloqueio ou a eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei;
+- a portabilidade dos dados a outro fornecedor de serviço;
+- a eliminação dos dados tratados com base no seu consentimento;
 - informações sobre com quem os dados são compartilhados;
+- informações sobre a possibilidade de não dar o consentimento e sobre as consequências dessa escolha;
 - a revogação do consentimento, a qualquer momento.
 
 Para isso, escreva para lenisezanatoadvocacia@gmail.com. Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).
@@ -229,3 +233,26 @@ Só aparece quando o site é publicado com o ID do Google Analytics 4 (`PUBLIC_G
 - Texto: "Este site usa cookies do Google Analytics só se você aceitar, para entender quais páginas são visitadas. Saiba mais na política de privacidade." (o link leva a `/politica-de-privacidade`).
 - Botões: `Aceitar` e `Recusar`, do mesmo tamanho.
 - Botão no rodapé que reabre o banner: `Preferências de cookies`.
+
+## Mudanças da revisão final (antes e depois)
+
+### Prazo da reclamação trabalhista (`src/content/areas/trabalhista.md`)
+
+O texto antigo dava a entender que os cinco anos eram contados dentro dos dois anos depois do fim do contrato. Os cinco anos são contados para trás, a partir da data em que a ação é proposta. Peça à Lenise que confirme a nova redação.
+
+- Antes: "Em regra, o prazo é de dois anos depois do fim do contrato de trabalho, e podem ser cobrados os direitos dos últimos cinco anos desse período. Como há exceções, vale conversar sobre o caso o quanto antes."
+- Depois: "Em regra, há dois anos depois do fim do contrato de trabalho para entrar com a ação, e ela pode cobrar os direitos dos últimos cinco anos, contados da data em que a ação é proposta. Como há exceções, vale conversar sobre o caso o quanto antes."
+
+### Direitos do titular na política de privacidade (`src/content/paginas/politica-de-privacidade.md`)
+
+A lista parecia completa, mas faltavam direitos do art. 18 da LGPD. Agora ela traz todos, em linguagem simples. A frase final, com o e-mail e a reclamação à ANPD, não mudou.
+
+- Antes (cinco itens): confirmação do tratamento e acesso; correção de dados incompletos ou desatualizados; exclusão de dados tratados com base no consentimento; informações sobre com quem os dados são compartilhados; revogação do consentimento.
+- Depois (nove itens): confirmação do tratamento; acesso; correção de dados incompletos, inexatos ou desatualizados; anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei; portabilidade a outro fornecedor de serviço; eliminação dos dados tratados com base no consentimento; informações sobre com quem os dados são compartilhados; informações sobre a possibilidade de não dar o consentimento e sobre as consequências; revogação do consentimento.
+
+### Sugestão para a dúvida "Como agendo uma consulta?" (`src/content/duvidas/inicio.md`)
+
+Não foi alterada, porque o texto foi aprovado na demonstração. Todos os botões "Agendar consulta" do site levam ao formulário, e a resposta não o cita. Sugestão para mostrar à Lenise e à pessoa responsável pelo site:
+
+- Texto atual: "Pelo WhatsApp, por telefone ou por e-mail. Na mensagem, conte em poucas linhas qual é a situação para que a conversa já comece produtiva."
+- Texto sugerido: "Pelo formulário do site, pelo WhatsApp, por telefone ou por e-mail. Na mensagem, conte em poucas linhas qual é a situação para que a conversa já comece produtiva."

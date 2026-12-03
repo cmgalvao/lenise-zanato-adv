@@ -18,7 +18,7 @@ documentos:
   - "Mensagens, e-mails, fotos ou registros de jornada que mostrem como o trabalho era feito."
 duvidas:
   - pergunta: "Qual é o prazo para entrar com uma reclamação trabalhista?"
-    resposta: "Em regra, o prazo é de dois anos depois do fim do contrato de trabalho, e podem ser cobrados os direitos dos últimos cinco anos desse período. Como há exceções, vale conversar sobre o caso o quanto antes."
+    resposta: "Em regra, há dois anos depois do fim do contrato de trabalho para entrar com a ação, e ela pode cobrar os direitos dos últimos cinco anos, contados da data em que a ação é proposta. Como há exceções, vale conversar sobre o caso o quanto antes."
   - pergunta: "Posso pedir direitos de um trabalho sem carteira assinada?"
     resposta: "Sim, é possível pedir o reconhecimento do vínculo de emprego e os direitos decorrentes dele. Mensagens, fotos, testemunhas e outros registros ajudam a mostrar como o trabalho era feito."
   - pergunta: "Atendem também empregadores?"
