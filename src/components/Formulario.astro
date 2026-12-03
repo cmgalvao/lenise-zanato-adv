@@ -1,0 +1,171 @@
+---
+import { escritorio } from '../data/escritorio';
+---
+
+<form
+  id="formulario"
+  name="contato"
+  method="POST"
+  action="/obrigado"
+  data-netlify="true"
+  netlify-honeypot="campo-extra"
+  data-esconde-barra
+  data-formulario
+>
+  <input type="hidden" name="form-name" value="contato" />
+
+  <p class="armadilha" aria-hidden="true">
+    <label>Não preencha este campo <input type="text" name="campo-extra" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="campo">
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" type="text" autocomplete="name" required />
+    <p class="erro" id="erro-nome" data-erro hidden></p>
+  </div>
+
+  <div class="campo">
+    <label for="telefone">Telefone ou WhatsApp</label>
+    <input
+      id="telefone"
+      name="telefone"
+      type="tel"
+      inputmode="tel"
+      autocomplete="tel-national"
+      required
+      aria-describedby="dica-telefone"
+    />
+    <p class="dica" id="dica-telefone">Com DDD.</p>
+    <p class="erro" id="erro-telefone" data-erro hidden></p>
+  </div>
+
+  <div class="campo">
+    <label for="area">Assunto</label>
+    <select id="area" name="area">
+      <option value="">Escolha uma área</option>
+      {escritorio.areas.map((a) => <option value={a.nome}>{a.titulo}</option>)}
+      <option value="Outro assunto">Outro assunto</option>
+    </select>
+  </div>
+
+  <div class="campo">
+    <label for="mensagem">Mensagem <span class="opcional">(opcional)</span></label>
+    <textarea id="mensagem" name="mensagem" rows="5" maxlength="600" aria-describedby="dica-mensagem"></textarea>
+    <p class="dica" id="dica-mensagem">
+      Conte em poucas palavras o que está acontecendo. <span data-contador hidden></span>
+    </p>
+  </div>
+
+  <div class="campo aceite">
+    <div class="linha-aceite">
+      <input id="aceite" name="aceite" type="checkbox" value="sim" required />
+      <label for="aceite">
+        Li e concordo com a <a href="/politica-de-privacidade">política de privacidade</a>
+      </label>
+    </div>
+    <p class="erro" id="erro-aceite" data-erro hidden></p>
+  </div>
+
+  <button class="botao" type="submit">Enviar mensagem</button>
+</form>
+
+<script>
+  import '../scripts/formulario.ts';
+</script>
+
+<style>
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  label {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+  .opcional {
+    font-weight: 400;
+  }
+  input[type='text'],
+  input[type='tel'],
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--cream-field);
+    border-radius: 0;
+    background: var(--cream-field);
+    color: var(--soil-brown);
+    font: 400 16px/24px var(--font-sans);
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  [aria-invalid='true'] {
+    border: 3px solid var(--warm-dust);
+  }
+  .dica {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .erro {
+    padding-left: 12px;
+    border-left: 3px solid var(--cream-field);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+  .linha-aceite {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .linha-aceite label {
+    padding-top: 10px;
+    font-weight: 400;
+  }
+  .linha-aceite a {
+    display: inline-block;
+    text-underline-offset: 4px;
+  }
+  input[type='checkbox'] {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-radius: 0;
+    accent-color: var(--cream-field);
+  }
+  .botao {
+    border: 0;
+    border-radius: 0;
+    font-family: var(--font-sans);
+    cursor: pointer;
+  }
+  @media (min-width: 641px) {
+    .botao {
+      align-self: flex-start;
+    }
+  }
+  /* Armadilha para robôs: fora da tela e fora da ordem de tabulação. */
+  .armadilha {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>

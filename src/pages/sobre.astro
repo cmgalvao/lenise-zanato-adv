@@ -1,0 +1,117 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CabecaPagina from '../components/CabecaPagina.astro';
+import EspacoFoto from '../components/EspacoFoto.astro';
+import Prosa from '../components/Prosa.astro';
+import Icone from '../components/Icone.astro';
+import { escritorio } from '../data/escritorio';
+import { hrefAgendar } from '../data/menu';
+import { schemaPessoa, type Trilha } from '../lib/schema';
+
+const entrada = (await getEntry('paginas', 'sobre'))!;
+const { Content } = await render(entrada);
+const d = entrada.data;
+const { endereco: e } = escritorio;
+const trilha: Trilha[] = [
+  { nome: 'Início', caminho: '/' },
+  { nome: 'Sobre', caminho: '/sobre' },
+];
+---
+
+<Base
+  titulo="Sobre Lenise Zanato | Advogada em Frederico Westphalen/RS"
+  descricao={d.descricaoBusca}
+  caminho="/sobre"
+  trilha={trilha}
+  schemas={[{ '@context': 'https://schema.org', ...schemaPessoa() }]}
+>
+  <CabecaPagina trilha={trilha} titulo={d.titulo} subtitulo={d.subtitulo} />
+
+  <section class="painel light">
+    <EspacoFoto class="retrato" proporcao="4 / 5" rotulo="Espaço para o retrato de Lenise Zanato (vertical, 4:5)" />
+    <div class="texto">
+      <Prosa><Content /></Prosa>
+      <dl>
+        <dt>Inscrição</dt>
+        <dd>{escritorio.oab}</dd>
+        <dt>Formação</dt>
+        <dd>Mestra em Direito, Democracia e Sustentabilidade</dd>
+        <dt>Atendimento</dt>
+        <dd>Presencial em {e.cidade}/{e.uf} e online</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="chamada">
+    <h2 class="say l">Quer conversar sobre <em>o seu caso?</em></h2>
+    <p>{escritorio.prazoResposta}</p>
+    <a class="botao" href={hrefAgendar}><Icone nome="agenda" tamanho={20} />Agendar consulta</a>
+  </section>
+</Base>
+
+<style>
+  .painel {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding: 72px var(--pad) 88px;
+    background: var(--cream-field);
+  }
+  .painel :global(.retrato) {
+    max-width: 480px;
+  }
+  .texto {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ink);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  dt {
+    font-weight: 600;
+  }
+  .chamada {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 80px var(--pad);
+  }
+  .chamada .botao {
+    align-self: stretch;
+  }
+  @media (min-width: 641px) {
+    .painel {
+      padding: 96px var(--pad) 120px;
+    }
+    .chamada {
+      padding: 112px var(--pad);
+    }
+    .chamada .botao {
+      align-self: flex-start;
+    }
+  }
+  @media (min-width: 1001px) {
+    .painel {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+      align-items: start;
+    }
+    .painel :global(.retrato) {
+      grid-column: 1 / 6;
+      max-width: none;
+    }
+    .texto {
+      grid-column: 7 / 13;
+    }
+  }
+</style>

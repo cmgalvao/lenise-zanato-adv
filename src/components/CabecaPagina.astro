@@ -1,0 +1,52 @@
+---
+import Trilha from './Trilha.astro';
+import type { Trilha as ItemTrilha } from '../lib/schema';
+
+interface Props {
+  trilha?: ItemTrilha[];
+  titulo: string;
+  subtitulo?: string;
+  /** Nome da transição entre páginas (view-transition-name) para o h1. */
+  nomeTransicao?: string;
+}
+const { trilha, titulo, subtitulo, nomeTransicao } = Astro.props;
+---
+
+<header class="cabeca-pagina">
+  {trilha && <Trilha itens={trilha} />}
+  <h1 style={nomeTransicao ? `view-transition-name: ${nomeTransicao}` : undefined}>{titulo}</h1>
+  {subtitulo && <p class="sub">{subtitulo}</p>}
+  <slot />
+</header>
+
+<style>
+  .cabeca-pagina {
+    padding: 16px var(--pad) 64px;
+  }
+  h1 {
+    margin-top: 40px;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(34px, 4.6vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    overflow-wrap: break-word;
+  }
+  .sub {
+    max-width: 40ch;
+    margin-top: 24px;
+    font-size: 19px;
+    line-height: 30px;
+  }
+  .cabeca-pagina :global(.lead) {
+    max-width: 52ch;
+    margin-top: 24px;
+    font-size: 19px;
+    line-height: 30px;
+  }
+  @media (min-width: 641px) {
+    .cabeca-pagina {
+      padding: 24px var(--pad) 96px;
+    }
+  }
+</style>

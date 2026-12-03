@@ -3,6 +3,7 @@ import {
   schemaEscritorio,
   schemaFaq,
   schemaListaAreas,
+  schemaPaginaContato,
   schemaPessoa,
   schemaServico,
   schemaTrilha,
@@ -86,5 +87,14 @@ describe('schemaServico e schemaListaAreas', () => {
     const l: any = schemaListaAreas();
     expect(l.itemListElement.map((i: any) => i.position)).toEqual([1, 2, 3, 4]);
     expect(l.itemListElement[3].url).toBe('https://www.lenisezanatoadvocacia.com.br/areas/trabalhista');
+  });
+});
+
+describe('schemaPaginaContato', () => {
+  it('é uma ContactPage ligada ao escritório', () => {
+    const s: any = schemaPaginaContato();
+    expect(s['@type']).toBe('ContactPage');
+    expect(s.url).toBe('https://www.lenisezanatoadvocacia.com.br/contato');
+    expect(s.mainEntity).toEqual({ '@id': 'https://www.lenisezanatoadvocacia.com.br/#escritorio' });
   });
 });

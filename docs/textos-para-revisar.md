@@ -186,3 +186,37 @@ Tudo o que você compartilha com a advogada em atendimento é protegido pelo sig
 Esta política pode ser atualizada. A versão em vigor é sempre a publicada nesta página.
 
 Pontos a confirmar: o prazo de guarda das mensagens do formulário e o prazo de retenção do Google Analytics (ainda não definidos); o número do identificador de medição fica de fora do texto até ser conhecido.
+
+
+## Sobre (`src/content/paginas/sobre.md`)
+
+O corpo do texto vem de `Textos/Página_Sobre.txt`, sem nenhuma frase mudada (só a divisão em parágrafos). O título da página (`Lenise Zanato`) e a linha em itálico (`Advogada e Mestra em Direito, Democracia e Sustentabilidade`, mostrada sob o título) também vêm desse arquivo.
+
+**Descrição para buscadores** (152 caracteres)
+
+Lenise Zanato, advogada e mestra em Direito, Democracia e Sustentabilidade, com 14 anos de experiência jurídica e escritório em Frederico Westphalen/RS.
+
+**Quadro ao lado do texto** (`src/pages/sobre.astro`): Inscrição, `OAB/RS 96.533`; Formação, `Mestra em Direito, Democracia e Sustentabilidade`; Atendimento, `Presencial em Frederico Westphalen/RS e online`.
+
+## Páginas internas (textos escritos na Tarefa 9)
+
+**Descrições para buscadores**
+
+- `/areas` (160 caracteres): Áreas de atuação da Lenise Zanato Advocacia em Frederico Westphalen/RS: Direito Previdenciário, do Consumidor, de Família e Trabalhista, com atendimento online.
+- `/contato` (156 caracteres): Escreva para a Lenise Zanato Advocacia ou agende uma consulta em Frederico Westphalen/RS, presencial ou online. Veja o horário de atendimento e como chegar.
+- `/obrigado` (159 caracteres): Recebi a sua mensagem na Lenise Zanato Advocacia. Respondo no mesmo dia útil, pelo telefone ou WhatsApp informado. Você também pode falar comigo pelo WhatsApp.
+- Página 404 (156 caracteres): A página que você procurou não está neste endereço. Volte para o início, veja as áreas de atuação da Lenise Zanato Advocacia ou vá para a página de contato.
+
+**Frases de apoio nas páginas**
+
+- `/areas`: "Escolha a área mais próxima da sua situação para ver como posso ajudar." e, no fim da lista, "Não encontrou a sua? Fale comigo."
+- Páginas de área e Sobre, bloco para agendar: "Quer conversar sobre o seu caso?" seguido de "Respondo no mesmo dia útil." e do botão "Agendar consulta". Ao fim da página de área: "Outras áreas de atuação".
+- `/contato`: "A primeira mensagem é só para entender o que está acontecendo.", o aviso "Respondo no mesmo dia útil." ao lado do mapa e o título "Escreva sua mensagem".
+- `/obrigado`: título "Mensagem recebida", "Obrigada por escrever. Respondo no mesmo dia útil.", botão "Falar pelo WhatsApp" e link "Voltar para o início".
+- Página 404: título "Página não encontrada" e "O endereço pode ter mudado ou estar escrito de outro jeito. Estes caminhos levam ao que você procura."
+
+**Formulário de contato** (`src/components/Formulario.astro`)
+
+- Rótulos: Nome; Telefone ou WhatsApp (dica "Com DDD."); Assunto (opção inicial "Escolha uma área", as quatro áreas e "Outro assunto"); Mensagem (opcional) (dica "Conte em poucas palavras o que está acontecendo."); caixa "Li e concordo com a política de privacidade"; botão "Enviar mensagem".
+- Mensagens de erro: "Escreva seu nome.", "Informe um telefone com DDD." e "Marque que leu a política de privacidade."
+- Campo escondido contra robôs: "Não preencha este campo".

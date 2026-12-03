@@ -19,8 +19,8 @@ const textos = Object.fromEntries(registros.map((r) => [r.id, r.data]));
       escritorio.areas.map((area, i) => (
         <details class="area" open={i === 0}>
           <summary>
-            {/* A Tarefa 9 dá a este título o view-transition-name da página da área. */}
-            <h3 class="area-nome" data-area={area.slug}>{area.nome}</h3>
+            {/* O nome da transição liga este título ao h1 da página da área. */}
+            <h3 class="area-nome" data-area={area.slug} style={`view-transition-name: area-${area.slug}`}>{area.nome}</h3>
             <span class="meta">
               <span class="rotulo">{textos[area.slug].rotulo}</span>
               <i class="mais" aria-hidden="true" />

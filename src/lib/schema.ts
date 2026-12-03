@@ -128,3 +128,13 @@ export function schemaListaAreas(): object {
     })),
   };
 }
+
+export function schemaPaginaContato(): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contato e agendamento',
+    url: urlAbsoluta('/contato'),
+    mainEntity: { '@id': ID_ESCRITORIO },
+  };
+}

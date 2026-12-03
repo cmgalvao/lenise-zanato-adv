@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import { escritorio } from '../data/escritorio';
+
+const descricao =
+  'Recebi a sua mensagem na Lenise Zanato Advocacia. Respondo no mesmo dia útil, pelo telefone ou WhatsApp informado. Você também pode falar comigo pelo WhatsApp.';
+---
+
+<Base titulo="Mensagem recebida | Lenise Zanato Advocacia" descricao={descricao} caminho="/obrigado" semIndice>
+  <section class="obrigado">
+    <h1>Mensagem recebida</h1>
+    <p class="lead">Obrigada por escrever. {escritorio.prazoResposta}</p>
+    <div class="acoes">
+      <a class="botao" href={escritorio.linkWhatsApp} target="_blank" rel="noopener" data-evento="clique_whatsapp">
+        <Icone nome="whatsapp" tamanho={20} />Falar pelo WhatsApp
+      </a>
+      <a class="txtlink" href="/">Voltar para o início</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .obrigado {
+    padding: 72px var(--pad) 96px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(34px, 4.6vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    overflow-wrap: break-word;
+  }
+  .lead {
+    max-width: 52ch;
+    margin-top: 24px;
+    font-size: 19px;
+    line-height: 30px;
+  }
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 40px;
+    margin-top: 40px;
+  }
+  .txtlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

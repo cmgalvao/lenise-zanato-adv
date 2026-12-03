@@ -30,6 +30,7 @@ const paginas = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/paginas' }),
   schema: z.object({
     titulo: z.string(),
+    subtitulo: z.string().optional(),
     descricaoBusca: z.string(),
     revisar: z.boolean(),
   }),

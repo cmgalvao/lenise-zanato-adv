@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+
+const descricao =
+  'A página que você procurou não está neste endereço. Volte para o início, veja as áreas de atuação da Lenise Zanato Advocacia ou vá para a página de contato.';
+---
+
+<Base titulo="Página não encontrada | Lenise Zanato Advocacia" descricao={descricao} caminho="/404" semIndice>
+  <section class="nao-achei">
+    <h1>Página não encontrada</h1>
+    <p class="lead">O endereço pode ter mudado ou estar escrito de outro jeito. Estes caminhos levam ao que você procura.</p>
+    <ul class="links">
+      <li><a class="txtlink" href="/">Início</a></li>
+      <li><a class="txtlink" href="/areas">Áreas de atuação</a></li>
+      <li><a class="txtlink" href="/contato">Contato</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .nao-achei {
+    padding: 72px var(--pad) 96px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(34px, 4.6vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    overflow-wrap: break-word;
+  }
+  .lead {
+    max-width: 52ch;
+    margin-top: 24px;
+    font-size: 19px;
+    line-height: 30px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 40px;
+    margin-top: 32px;
+  }
+  .txtlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

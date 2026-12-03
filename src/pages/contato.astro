@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import CabecaPagina from '../components/CabecaPagina.astro';
+import Formulario from '../components/Formulario.astro';
+import EspacoFoto from '../components/EspacoFoto.astro';
+import Relogio from '../components/Relogio.astro';
+import Icone from '../components/Icone.astro';
+import { escritorio } from '../data/escritorio';
+import { schemaPaginaContato, type Trilha } from '../lib/schema';
+
+const trilha: Trilha[] = [
+  { nome: 'Início', caminho: '/' },
+  { nome: 'Contato', caminho: '/contato' },
+];
+const { geo } = escritorio;
+const comoChegar =
+  escritorio.perfilGoogle ??
+  (geo ? `https://www.google.com/maps/dir/?api=1&destination=${geo.lat},${geo.lng}` : 'https://www.google.com/maps');
+const descricao =
+  'Escreva para a Lenise Zanato Advocacia ou agende uma consulta em Frederico Westphalen/RS, presencial ou online. Veja o horário de atendimento e como chegar.';
+---
+
+<Base
+  titulo="Contato e agendamento | Lenise Zanato Advocacia"
+  descricao={descricao}
+  caminho="/contato"
+  trilha={trilha}
+  schemas={[schemaPaginaContato()]}
+>
+  <CabecaPagina trilha={trilha} titulo="Contato">
+    <p class="lead">A primeira mensagem é só para entender o que está acontecendo.</p>
+  </CabecaPagina>
+
+  <div class="miolo">
+    <section class="envio" aria-labelledby="titulo-formulario">
+      <h2 class="say l" id="titulo-formulario">Escreva <em>sua mensagem</em></h2>
+      <Formulario />
+    </section>
+
+    <aside class="lateral" aria-label="Horário e localização">
+      <div class="relogio-bloco"><Relogio tema="verde" /></div>
+      <EspacoFoto class="mapa" proporcao="16 / 9" rotulo="Espaço para o mapa do escritório (16:9)" />
+      <a class="botao" href={comoChegar} target="_blank" rel="noopener" data-evento="clique_como_chegar">
+        <Icone nome="local" tamanho={20} />Como chegar
+      </a>
+      <p class="prazo">{escritorio.prazoResposta}</p>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .miolo {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    padding: 0 var(--pad) 96px;
+  }
+  .envio h2 {
+    margin-bottom: 32px;
+  }
+  .lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .relogio-bloco {
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .prazo {
+    font-weight: 600;
+  }
+  @media (min-width: 1001px) {
+    .miolo {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+      align-items: start;
+    }
+    .envio {
+      grid-column: 1 / 7;
+    }
+    .lateral {
+      grid-column: 8 / 13;
+    }
+  }
+</style>

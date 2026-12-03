@@ -1,0 +1,287 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CabecaPagina from '../../components/CabecaPagina.astro';
+import EspacoFoto from '../../components/EspacoFoto.astro';
+import Prosa from '../../components/Prosa.astro';
+import Icone from '../../components/Icone.astro';
+import { escritorio, type AreaResumo } from '../../data/escritorio';
+import { hrefAgendar } from '../../data/menu';
+import { schemaFaq, schemaServico, type Trilha } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return escritorio.areas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
+}
+
+const { area } = Astro.props as { area: AreaResumo };
+const entrada = (await getEntry('areas', area.slug))!;
+const { Content } = await render(entrada);
+const d = entrada.data;
+const outras = escritorio.areas.filter((a) => a.slug !== area.slug);
+const trilha: Trilha[] = [
+  { nome: 'Início', caminho: '/' },
+  { nome: 'Áreas', caminho: '/areas' },
+  { nome: area.titulo, caminho: `/areas/${area.slug}` },
+];
+---
+
+<Base
+  titulo={`${area.titulo} em Frederico Westphalen/RS | Lenise Zanato Advocacia`}
+  descricao={d.descricaoBusca}
+  caminho={`/areas/${area.slug}`}
+  trilha={trilha}
+  schemas={[schemaServico(area, d.descricaoBusca), schemaFaq(d.duvidas)]}
+>
+  <CabecaPagina trilha={trilha} titulo={area.titulo} nomeTransicao={`area-${area.slug}`}>
+    <p class="lead">{d.resumo}</p>
+  </CabecaPagina>
+
+  <section class="painel light">
+    <div class="abertura">
+      <EspacoFoto proporcao="3 / 2" rotulo={`Espaço para a foto de ${area.titulo} (horizontal, 3:2)`} />
+      <Prosa><Content /></Prosa>
+    </div>
+
+    <div class="duas">
+      <section>
+        <h2 class="say l">Situações <em>comuns</em></h2>
+        <ul class="marcas">
+          {d.situacoes.map((s) => <li>{s}</li>)}
+        </ul>
+      </section>
+      <section>
+        <h2 class="say l">Documentos úteis <em>para a consulta</em></h2>
+        <ul class="marcas">
+          {d.documentos.map((s) => <li>{s}</li>)}
+        </ul>
+      </section>
+    </div>
+
+    <section class="faq">
+      <h2 class="say l">Dúvidas <em>frequentes</em></h2>
+      <div class="lista">
+        {
+          d.duvidas.map((item) => (
+            <details>
+              <summary>
+                {item.pergunta}
+                <i class="mais" aria-hidden="true" />
+              </summary>
+              <p>{item.resposta}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </section>
+
+  <section class="chamada">
+    <h2 class="say l">Quer conversar sobre <em>o seu caso?</em></h2>
+    <p>{escritorio.prazoResposta}</p>
+    <a class="botao" href={hrefAgendar}><Icone nome="agenda" tamanho={20} />Agendar consulta</a>
+  </section>
+
+  <nav class="outras" aria-label="Outras áreas">
+    <h2>Outras áreas de atuação</h2>
+    <ul>
+      {
+        outras.map((a) => (
+          <li>
+            <a href={`/areas/${a.slug}`}>{a.titulo}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</Base>
+
+<style>
+  .painel {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    padding: 72px var(--pad) 88px;
+    background: var(--cream-field);
+  }
+  .abertura {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .duas {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding-top: 48px;
+    border-top: 1px solid var(--ink);
+  }
+  .marcas {
+    margin-top: 24px;
+    max-width: 56ch;
+  }
+  .marcas li {
+    position: relative;
+    padding: 12px 0 12px 22px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .marcas li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 24px;
+    width: 10px;
+    height: 1.5px;
+    background: var(--ink);
+  }
+  .faq {
+    padding-top: 48px;
+    border-top: 1px solid var(--ink);
+  }
+  .lista {
+    margin-top: 32px;
+    border-top: 1px solid var(--ink);
+  }
+  details {
+    border-bottom: 1px solid var(--rule);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    font-size: 19px;
+    line-height: 28px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details p {
+    max-width: 62ch;
+    padding: 0 0 24px;
+  }
+  .chamada {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 80px var(--pad);
+  }
+  .chamada .botao {
+    align-self: stretch;
+  }
+  .outras {
+    padding: 0 var(--pad) 80px;
+  }
+  .outras h2 {
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .outras ul {
+    margin-top: 8px;
+  }
+  .outras a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-serif);
+    font-size: 24px;
+    line-height: 32px;
+    text-underline-offset: 6px;
+  }
+  @media (min-width: 641px) {
+    .painel {
+      padding: 96px var(--pad) 120px;
+    }
+    .chamada {
+      padding: 112px var(--pad);
+    }
+    .chamada .botao {
+      align-self: flex-start;
+    }
+  }
+  @media (min-width: 1001px) {
+    .painel {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+      row-gap: 80px;
+    }
+    .abertura {
+      grid-column: 1 / 13;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+      align-items: start;
+    }
+    .abertura :global(.espaco) {
+      grid-column: 1 / 7;
+    }
+    .abertura :global(.prosa) {
+      grid-column: 8 / 13;
+    }
+    .duas {
+      grid-column: 1 / 13;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+    }
+    .duas > :first-child {
+      grid-column: 1 / 7;
+    }
+    .duas > :last-child {
+      grid-column: 8 / 13;
+    }
+    .faq {
+      grid-column: 1 / 13;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+    }
+    .faq h2 {
+      grid-column: 1 / 5;
+    }
+    .faq .lista {
+      grid-column: 6 / 13;
+      margin-top: 0;
+    }
+    .chamada {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+      align-items: center;
+    }
+    .chamada h2 {
+      grid-column: 1 / 8;
+    }
+    .chamada p {
+      grid-column: 1 / 8;
+    }
+    .chamada .botao {
+      grid-column: 1 / 6;
+      justify-self: start;
+    }
+    .outras {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+    }
+    .outras h2 {
+      grid-column: 1 / 5;
+    }
+    .outras ul {
+      grid-column: 6 / 13;
+      margin-top: 0;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+  }
+</style>

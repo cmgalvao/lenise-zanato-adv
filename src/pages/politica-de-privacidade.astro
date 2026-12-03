@@ -1,0 +1,48 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CabecaPagina from '../components/CabecaPagina.astro';
+import Prosa from '../components/Prosa.astro';
+import type { Trilha } from '../lib/schema';
+
+const entrada = (await getEntry('paginas', 'politica-de-privacidade'))!;
+const { Content } = await render(entrada);
+const trilha: Trilha[] = [
+  { nome: 'Início', caminho: '/' },
+  { nome: 'Política de privacidade', caminho: '/politica-de-privacidade' },
+];
+---
+
+<Base
+  titulo="Política de privacidade | Lenise Zanato Advocacia"
+  descricao={entrada.data.descricaoBusca}
+  caminho="/politica-de-privacidade"
+  trilha={trilha}
+>
+  <CabecaPagina trilha={trilha} titulo={entrada.data.titulo} />
+  <section class="painel light">
+    <Prosa><Content /></Prosa>
+  </section>
+</Base>
+
+<style>
+  .painel {
+    padding: 72px var(--pad) 88px;
+    background: var(--cream-field);
+  }
+  @media (min-width: 641px) {
+    .painel {
+      padding: 96px var(--pad) 120px;
+    }
+  }
+  @media (min-width: 1001px) {
+    .painel {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+    }
+    .painel :global(.prosa) {
+      grid-column: 3 / 11;
+    }
+  }
+</style>

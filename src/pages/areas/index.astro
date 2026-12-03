@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import CabecaPagina from '../../components/CabecaPagina.astro';
+import Icone from '../../components/Icone.astro';
+import { getCollection } from 'astro:content';
+import { escritorio } from '../../data/escritorio';
+import { schemaListaAreas, type Trilha } from '../../lib/schema';
+
+const trilha: Trilha[] = [
+  { nome: 'Início', caminho: '/' },
+  { nome: 'Áreas de atuação', caminho: '/areas' },
+];
+const textos = Object.fromEntries((await getCollection('areas')).map((r) => [r.id, r.data]));
+const descricao =
+  'Áreas de atuação da Lenise Zanato Advocacia em Frederico Westphalen/RS: Direito Previdenciário, do Consumidor, de Família e Trabalhista, com atendimento online.';
+---
+
+<Base
+  titulo="Áreas de atuação | Lenise Zanato Advocacia"
+  descricao={descricao}
+  caminho="/areas"
+  trilha={trilha}
+  schemas={[schemaListaAreas()]}
+>
+  <CabecaPagina trilha={trilha} titulo="Áreas de atuação">
+    <p class="lead">Escolha a área mais próxima da sua situação para ver como posso ajudar.</p>
+  </CabecaPagina>
+
+  <section class="painel light">
+    <ul class="lista-areas">
+      {
+        escritorio.areas.map((area) => (
+          <li class="item">
+            <Icone nome={area.icone} tamanho={40} class="icone" />
+            <div class="texto">
+              <h2>{area.titulo}</h2>
+              <p>{textos[area.slug].resumo}</p>
+              <a class="txtlink" href={`/areas/${area.slug}`}>Ver a página de {area.nome}</a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="outra">
+      Não encontrou a sua? <a class="txtlink" href="/contato#formulario">Fale comigo</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .painel {
+    padding: 72px var(--pad) 88px;
+    background: var(--cream-field);
+  }
+  .lista-areas {
+    border-top: 1px solid var(--ink);
+  }
+  .item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .item :global(.icone) {
+    color: var(--verde-oliva);
+  }
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(26px, 2.6vw, 36px);
+    line-height: 1.15;
+  }
+  .texto p {
+    max-width: 56ch;
+    margin-top: 12px;
+  }
+  .texto a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+  }
+  .outra {
+    margin-top: 32px;
+  }
+  .outra a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (min-width: 641px) {
+    .painel {
+      padding: 96px var(--pad) 120px;
+    }
+  }
+  @media (min-width: 1001px) {
+    .painel {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+    }
+    .lista-areas,
+    .outra {
+      grid-column: 3 / 11;
+    }
+  }
+</style>

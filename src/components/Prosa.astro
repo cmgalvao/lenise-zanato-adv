@@ -1,0 +1,40 @@
+---
+/** Texto corrido das páginas internas (texto oficial das áreas, Sobre, política). */
+---
+
+<div class="prosa"><slot /></div>
+
+<style>
+  .prosa {
+    max-width: 62ch;
+  }
+  .prosa :global(p + p),
+  .prosa :global(ul),
+  .prosa :global(p + ul) {
+    margin-top: 1em;
+  }
+  .prosa :global(h2) {
+    margin-top: 2em;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.2;
+  }
+  .prosa :global(h2 + p),
+  .prosa :global(h2 + ul) {
+    margin-top: 0.75em;
+  }
+  .prosa :global(ul) {
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  .prosa :global(li + li) {
+    margin-top: 0.4em;
+  }
+  .prosa :global(a) {
+    text-underline-offset: 4px;
+  }
+  .prosa :global(strong) {
+    font-weight: 600;
+  }
+</style>
