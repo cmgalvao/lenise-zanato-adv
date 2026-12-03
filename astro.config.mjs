@@ -6,4 +6,6 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   compressHTML: true,
+  // Sem script inline: a política de segurança de conteúdo (CSP) não precisa de 'unsafe-inline' em script-src.
+  vite: { build: { assetsInlineLimit: 0 } },
 });

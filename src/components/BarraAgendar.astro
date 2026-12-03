@@ -1,0 +1,104 @@
+---
+import Icone from './Icone.astro';
+import { escritorio } from '../data/escritorio';
+import { hrefAgendar } from '../data/menu';
+---
+
+<div class="barra" data-barra-agendar>
+  <p class="aviso"><span class="marca" aria-hidden="true"></span>{escritorio.prazoResposta}</p>
+  <div class="botoes">
+    <a
+      class="zap"
+      href={escritorio.linkWhatsApp}
+      target="_blank"
+      rel="noopener"
+      aria-label="Falar pelo WhatsApp"
+      data-evento="clique_whatsapp"
+    >
+      <Icone nome="whatsapp" tamanho={24} />
+    </a>
+    <a class="cta" href={hrefAgendar}>Agendar consulta</a>
+  </div>
+</div>
+
+<style>
+  .barra {
+    display: none;
+  }
+  @media (max-width: 768px) {
+    .barra {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      color: var(--ink);
+      border-top: 1px solid var(--rule);
+    }
+    .barra[data-escondida] {
+      visibility: hidden;
+      transform: translateY(100%);
+    }
+  }
+  .aviso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .marca {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+  }
+  .botoes {
+    display: flex;
+    gap: 12px;
+  }
+  .zap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+  .cta {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    background: var(--accent);
+    color: var(--branco);
+    font-size: 19px;
+    line-height: 24px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .barra {
+      transition:
+        transform 0.25s,
+        visibility 0.25s;
+    }
+  }
+</style>
+
+<style is:global>
+  /* O corpo reserva a altura da barra só onde ela aparece. */
+  @media (max-width: 768px) {
+    body {
+      padding-bottom: var(--altura-barra, 112px);
+    }
+  }
+</style>

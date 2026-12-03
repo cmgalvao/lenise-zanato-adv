@@ -2,6 +2,10 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 import Seo from '../components/Seo.astro';
+import BarraTopo from '../components/BarraTopo.astro';
+import MenuCelular from '../components/MenuCelular.astro';
+import Rodape from '../components/Rodape.astro';
+import BarraAgendar from '../components/BarraAgendar.astro';
 import { schemaEscritorio, type Trilha, schemaTrilha } from '../lib/schema';
 
 interface Props {
@@ -35,9 +39,16 @@ const jsonLd = blocos.map((b) => JSON.stringify(b).replace(/</g, '\\u003c'));
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <BarraTopo caminho={caminho} />
+    <MenuCelular caminho={caminho} />
     <main id="conteudo" data-pagina-inicial={paginaInicial ? '' : undefined}>
       <slot />
     </main>
+    <Rodape />
+    <BarraAgendar />
+    <script>
+      import '../scripts/navegacao.ts';
+    </script>
   </body>
 </html>
 

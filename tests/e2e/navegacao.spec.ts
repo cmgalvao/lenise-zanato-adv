@@ -1,0 +1,82 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('navegação', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+  });
+
+  test('menu do celular: abre, move o foco, fecha com Esc e devolve o foco', async ({ page }, info) => {
+    test.skip(info.project.name !== 'celular', 'só no celular');
+    const botao = page.locator('[data-barra-topo] [data-abre-menu]');
+    const menu = page.locator('dialog#menu');
+    await expect(botao).toHaveAttribute('aria-expanded', 'false');
+
+    await botao.click();
+    await expect(menu).toBeVisible();
+    await expect(botao).toHaveAttribute('aria-expanded', 'true');
+    await expect(menu.getByRole('link').first()).toBeFocused();
+
+    // O foco fica preso dentro do menu.
+    for (let i = 0; i < 14; i++) await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => !!document.activeElement?.closest('dialog#menu'))).toBe(true);
+
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(botao).toHaveAttribute('aria-expanded', 'false');
+    await expect(botao).toBeFocused();
+  });
+
+  test('menu do celular: itens numerados e página atual marcada', async ({ page }, info) => {
+    test.skip(info.project.name !== 'celular', 'só no celular');
+    await page.locator('[data-barra-topo] [data-abre-menu]').click();
+    const itens = page.locator('dialog#menu ol > li');
+    await expect(itens).toHaveCount(8);
+    await expect(itens.first()).toContainText('01');
+    await expect(itens.last()).toContainText('08');
+    await expect(page.locator('dialog#menu [aria-current="page"]')).toHaveText(/Início/);
+    await page.locator('dialog#menu button', { hasText: 'Fechar' }).click();
+    await expect(page.locator('dialog#menu')).toBeHidden();
+  });
+
+  test('barra de agendar: visível no topo e escondida junto aos Contatos (celular)', async ({ page }, info) => {
+    test.skip(info.project.name !== 'celular', 'só no celular');
+    const barra = page.locator('[data-barra-agendar]');
+    await expect(barra).toBeVisible();
+    await page.locator('#contatos-rodape').scrollIntoViewIfNeeded();
+    await expect(barra).toBeHidden();
+  });
+
+  test('barra de agendar: oculta no desktop', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'só no desktop');
+    await expect(page.locator('[data-barra-agendar]')).toBeHidden();
+    await expect(page.locator('[data-barra-topo]')).toBeVisible();
+    await expect(page.locator('[data-barra-topo]').getByRole('link', { name: 'Agendar consulta' })).toHaveAttribute(
+      'href',
+      '/contato#formulario',
+    );
+  });
+
+  test('Contatos: 5 links na ordem, com área de toque de 44 px', async ({ page }) => {
+    const links = page.locator('#contatos-rodape [data-evento]');
+    await expect(links).toHaveCount(5);
+    await expect(links.nth(0)).toHaveAttribute('data-evento', 'clique_whatsapp');
+    await expect(links.nth(1)).toHaveAttribute('data-evento', 'clique_telefone');
+    await expect(links.nth(2)).toHaveAttribute('data-evento', 'clique_email');
+    await expect(links.nth(3)).toHaveAttribute('data-evento', 'clique_instagram');
+    await expect(links.nth(4)).toHaveAttribute('data-evento', 'clique_como_chegar');
+    for (let i = 0; i < 5; i++) {
+      await links.nth(i).scrollIntoViewIfNeeded();
+      const caixa = await links.nth(i).boundingBox();
+      expect(caixa?.height ?? 0).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test('WhatsApp e rodapé com os dados oficiais', async ({ page }) => {
+    await expect(page.locator('#contatos-rodape [data-evento="clique_whatsapp"]')).toHaveAttribute(
+      'href',
+      'https://wa.me/5555991888782',
+    );
+    await expect(page.locator('footer')).toContainText('OAB/RS 96.533');
+    await expect(page.locator('footer')).toContainText('Lenise Zanato Advocacia');
+  });
+});

@@ -1,0 +1,99 @@
+---
+import Logo from './Logo.astro';
+import Contatos from './Contatos.astro';
+import { escritorio } from '../data/escritorio';
+import { itensMenu } from '../data/menu';
+
+const { endereco: e } = escritorio;
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="miolo">
+    <Logo versao="creme" class="logo" />
+    <nav id="rodape-nav" aria-label="Páginas do site">
+      <ul>
+        {
+          itensMenu.map((i) => (
+            <li>
+              <a href={i.href}>{i.rotulo}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div id="contatos-rodape" data-esconde-barra>
+      <h2 class="kick">Contatos</h2>
+      <Contatos tema="verde" />
+    </div>
+    <p class="legal">
+      <span>© {ano} {escritorio.nome}. {escritorio.oab}.</span>
+      <span>{e.rua}, {e.numero}, {e.sala}, {e.bairro}, {e.cidade}/{e.uf}, CEP {e.cep}.</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    background: var(--surface);
+    color: var(--ink);
+    padding: var(--space-8) var(--pad) var(--space-3);
+    border-top: 1px solid var(--rule);
+  }
+  .miolo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .rodape :global(.logo) {
+    width: 190px;
+    height: auto;
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    font-size: 15px;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .kick {
+    margin-bottom: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font: 600 12px/16px var(--font-sans);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .legal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  @media (min-width: 769px) {
+    .miolo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-8);
+    }
+    .legal {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import Icone from './Icone.astro';
+import { escritorio } from '../data/escritorio';
+
+interface Props {
+  tema?: 'verde' | 'claro';
+}
+
+const { tema = 'verde' } = Astro.props;
+const { endereco: e, geo, perfilGoogle } = escritorio;
+const comoChegar =
+  perfilGoogle ??
+  (geo ? `https://www.google.com/maps/dir/?api=1&destination=${geo.lat},${geo.lng}` : 'https://www.google.com/maps');
+
+const itens = [
+  { evento: 'clique_whatsapp', icone: 'whatsapp', href: escritorio.linkWhatsApp, titulo: escritorio.telefoneExibicao, rotulo: 'WhatsApp', externo: true },
+  { evento: 'clique_telefone', icone: 'telefone', href: escritorio.linkTelefone, titulo: escritorio.telefoneExibicao, rotulo: 'Telefone', externo: false },
+  { evento: 'clique_email', icone: 'email', href: `mailto:${escritorio.email}`, titulo: escritorio.email, rotulo: 'E-mail', externo: false },
+  { evento: 'clique_instagram', icone: 'instagram', href: escritorio.instagram.url, titulo: escritorio.instagram.usuario, rotulo: 'Instagram', externo: true },
+  {
+    evento: 'clique_como_chegar',
+    icone: 'local',
+    href: comoChegar,
+    titulo: `${e.rua}, ${e.numero}, ${e.sala}`,
+    rotulo: `${e.bairro}, ${e.cidade}/${e.uf}. Como chegar`,
+    externo: true,
+  },
+];
+---
+
+<ul class:list={['contatos', tema === 'claro' && 'light']}>
+  {
+    itens.map((i) => (
+      <li>
+        <a
+          href={i.href}
+          data-evento={i.evento}
+          target={i.externo ? '_blank' : undefined}
+          rel={i.externo ? 'noopener' : undefined}
+        >
+          <Icone nome={i.icone} />
+          <span>
+            <b>{i.titulo}</b>
+            {i.rotulo}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .contatos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--ink);
+  }
+  a {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 23px;
+  }
+  a:hover b {
+    text-decoration: underline;
+  }
+  a > span {
+    display: flex;
+    flex-direction: column;
+  }
+  a :global(svg) {
+    flex: none;
+  }
+</style>
