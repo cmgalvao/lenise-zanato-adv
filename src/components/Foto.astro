@@ -1,7 +1,10 @@
 ---
 import { Picture } from 'astro:assets';
 
-/** Foto do site, já na proporção de uso. Nenhuma imagem é eager: o maior elemento da tela é texto. */
+/**
+ * Foto do site, já na proporção de uso. Todas são lazy, menos a foto de abertura das páginas de área e da
+ * página Sobre (`prioridade`): ela aparece na primeira tela do celular e é o maior elemento ali.
+ */
 interface Props {
   nome: string;
   alt: string;

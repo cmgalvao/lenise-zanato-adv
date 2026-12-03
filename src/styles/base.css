@@ -51,6 +51,11 @@ em {
   outline-offset: 3px;
 }
 
+/* O <main> recebe foco por programa (link de pular, banner de cookies); sem contorno em volta da página inteira. */
+main:focus {
+  outline: none;
+}
+
 /* Painel claro (30%): texto em Soil Brown */
 .light {
   --ink: var(--soil-brown);

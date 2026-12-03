@@ -37,8 +37,12 @@ const { class: classe } = Astro.props;
   .quadro {
     display: block;
     aspect-ratio: 16 / 9;
-    border: 1px solid var(--rule);
+    /* Sobre o verde, o fio em Dry Grass aparece; o rgba do --rule quase some. */
+    border: 1px solid var(--dry-grass);
     overflow: hidden;
+  }
+  :global(.light) .quadro {
+    border-color: var(--rule);
   }
   .quadro :global(picture),
   .quadro :global(img) {

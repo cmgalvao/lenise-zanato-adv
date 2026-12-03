@@ -5,7 +5,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://www.lenisezanatoadvocacia.com.br',
   trailingSlash: 'never',
-  build: { format: 'file' },
+  // Estilos dentro do HTML: sem pedido de CSS que bloqueie a primeira pintura (a CSP já aceita style em linha).
+  build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       filter: (pagina) => !/\/(obrigado|404)\/?$/.test(pagina),
