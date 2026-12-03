@@ -220,3 +220,12 @@ Lenise Zanato, advogada e mestra em Direito, Democracia e Sustentabilidade, com 
 - Rótulos: Nome; Telefone ou WhatsApp (dica "Com DDD."); Assunto (opção inicial "Escolha uma área", as quatro áreas e "Outro assunto"); Mensagem (opcional) (dica "Conte em poucas palavras o que está acontecendo."); caixa "Li e concordo com a política de privacidade"; botão "Enviar mensagem".
 - Mensagens de erro: "Escreva seu nome.", "Informe um telefone com DDD." e "Marque que leu a política de privacidade."
 - Campo escondido contra robôs: "Não preencha este campo".
+
+## Banner de cookies (Tarefa 11)
+
+Só aparece quando o site é publicado com o ID do Google Analytics 4 (`PUBLIC_GA4_ID`).
+
+- Título: `Cookies`.
+- Texto: "Este site usa cookies do Google Analytics só se você aceitar, para entender quais páginas são visitadas. Saiba mais na política de privacidade." (o link leva a `/politica-de-privacidade`).
+- Botões: `Aceitar` e `Recusar`, do mesmo tamanho.
+- Botão no rodapé que reabre o banner: `Preferências de cookies`.

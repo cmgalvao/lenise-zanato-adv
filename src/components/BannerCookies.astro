@@ -1,0 +1,95 @@
+---
+const id = import.meta.env.PUBLIC_GA4_ID;
+---
+
+{
+  id && (
+    <section class="banner" data-banner-cookies data-ga4={id} aria-labelledby="cookies-titulo" tabindex="-1" hidden>
+      <h2 id="cookies-titulo" class="titulo">
+        Cookies
+      </h2>
+      <p class="texto">
+        Este site usa cookies do Google Analytics só se você aceitar, para entender quais páginas são visitadas. Saiba mais na{' '}
+        <a href="/politica-de-privacidade">política de privacidade</a>.
+      </p>
+      <div class="botoes">
+        <button type="button" class="botao aceitar" data-cookies-aceitar>
+          Aceitar
+        </button>
+        <button type="button" class="botao recusar" data-cookies-recusar>
+          Recusar
+        </button>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--altura-barra, 112px);
+    z-index: 6;
+    padding: var(--space-2) var(--pad);
+    background: var(--verde-oliva);
+    color: var(--cream-field);
+    border-top: 1px solid var(--rule);
+  }
+  .banner[hidden] {
+    display: none;
+  }
+  .banner:focus-visible,
+  .banner a:focus-visible,
+  .botao:focus-visible {
+    outline: 2px solid var(--cream-field);
+    outline-offset: 2px;
+  }
+  .titulo {
+    margin-bottom: 4px;
+    font: 600 12px/16px var(--font-sans);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .texto {
+    margin-bottom: var(--space-2);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .texto a {
+    display: inline-block;
+    padding: 11px 0;
+    text-underline-offset: 3px;
+  }
+  .botoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .botao {
+    min-height: 48px;
+    padding: 0 12px;
+    border: 2px solid var(--cream-field);
+    border-radius: 0;
+    font: 600 19px/24px var(--font-sans);
+    cursor: pointer;
+  }
+  .aceitar {
+    background: var(--laranja-vivo);
+    border-color: var(--laranja-vivo);
+    color: var(--branco);
+  }
+  .recusar {
+    background: transparent;
+    color: var(--cream-field);
+  }
+  @media (min-width: 769px) {
+    .banner {
+      left: var(--space-3);
+      right: auto;
+      bottom: var(--space-3);
+      width: 460px;
+      border: 1px solid var(--cream-field);
+    }
+  }
+</style>
