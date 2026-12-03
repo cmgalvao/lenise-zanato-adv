@@ -1,0 +1,118 @@
+---
+import { escritorio } from '../../data/escritorio';
+
+const { endereco: e } = escritorio;
+// Formação nas palavras do texto oficial (Textos/Página_Sobre.txt).
+const formacao = 'Mestra em Direito, Democracia e Sustentabilidade';
+---
+
+<section class="sobre" id="sobre" data-secao="sobre">
+  {/* Lugar do retrato, já em 4:5: a Tarefa 10 troca pelo componente Foto. */}
+  <figure class="retrato"><span>Espaço para o retrato de Lenise Zanato (vertical, 4:5)</span></figure>
+  <div class="texto">
+    <h2 class="say l">Lenise Zanato, <em>advogada</em></h2>
+    <p class="lead">
+      Atendo pessoas, famílias e pequenos negócios que precisam entender seus direitos e decidir com segurança.
+    </p>
+    <p>
+      Cada caso é conduzido por mim, de forma individual. Explico os caminhos possíveis, os prazos e os riscos com
+      franqueza, e você acompanha tudo o que acontece.
+    </p>
+    <dl>
+      <dt>Inscrição</dt>
+      <dd>{escritorio.oab}</dd>
+      <dt>Formação</dt>
+      <dd>{formacao}</dd>
+      <dt>Atendimento</dt>
+      <dd>Presencial em {e.cidade}/{e.uf} e online</dd>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .sobre {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding: 88px var(--pad);
+  }
+  .retrato {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 4 / 5;
+    padding: 20px;
+    background: var(--warm-dust);
+    color: var(--soil-brown);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  /* Cantos da moldura, como na demonstração */
+  .retrato::before,
+  .retrato::after {
+    content: '';
+    position: absolute;
+    width: 30%;
+    height: 30%;
+    border: 1.5px solid var(--line);
+  }
+  .retrato::before {
+    left: -12px;
+    top: -12px;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .retrato::after {
+    right: -12px;
+    bottom: -12px;
+    border-left: 0;
+    border-top: 0;
+  }
+  .texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+  }
+  .texto p {
+    max-width: 54ch;
+  }
+  .lead {
+    font-size: 19px;
+    line-height: 30px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ink);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  dt {
+    font-weight: 600;
+  }
+
+  @media (min-width: 641px) {
+    .sobre {
+      padding: 140px var(--pad);
+    }
+  }
+  @media (min-width: 1001px) {
+    .sobre {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+    }
+    .retrato {
+      grid-column: 1 / 6;
+      max-width: none;
+    }
+    .texto {
+      grid-column: 7 / 13;
+    }
+  }
+</style>

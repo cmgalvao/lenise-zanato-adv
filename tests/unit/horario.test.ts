@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { estadoAtendimento } from '../../src/lib/horario';
+import { estadoAtendimento, textoAtendimento } from '../../src/lib/horario';
 
 const d = (s: string) => new Date(s);
 
@@ -61,5 +61,20 @@ describe('estadoAtendimento', () => {
   it('posição na régua das 8h às 17h30, com o almoço incluído', () => {
     expect(estadoAtendimento(d('2026-12-07T15:45:00Z')).posicao).toBe(0.5); // 12:45
     expect(estadoAtendimento(d('2026-12-07T20:29:00Z')).posicao).toBeCloseTo(569 / 570);
+  });
+});
+
+describe('textoAtendimento', () => {
+  it('monta o horário a partir dos dados do escritório', () => {
+    expect(textoAtendimento()).toBe('Segunda a sexta, das 8h às 12h e das 13h30 às 17h30');
+  });
+
+  it('serve para outros dias e turnos', () => {
+    expect(textoAtendimento({ dias: [2, 3, 4], turnos: [{ inicio: '09:00', fim: '18:00' }] })).toBe(
+      'Terça a quinta, das 9h às 18h',
+    );
+    expect(textoAtendimento({ dias: [1, 3, 5], turnos: [{ inicio: '08:30', fim: '12:00' }] })).toBe(
+      'Segunda, quarta e sexta, das 8h30 às 12h',
+    );
   });
 });

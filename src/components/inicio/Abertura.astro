@@ -1,0 +1,117 @@
+---
+import Icone from '../Icone.astro';
+import { escritorio } from '../../data/escritorio';
+import { hrefAgendar } from '../../data/menu';
+import { textoAtendimento } from '../../lib/horario';
+
+const { endereco: e } = escritorio;
+---
+
+<section class="abertura" data-secao="abertura">
+  <div class="principal">
+    <h1 class="say xl">Direito explicado com clareza, <em>para você decidir com segurança.</em></h1>
+    <p class="lead">
+      Sou Lenise Zanato. Cuido pessoalmente de cada caso, do primeiro contato à solução, e explico cada etapa antes de
+      ela acontecer.
+    </p>
+    <div class="chamada">
+      <div class="acoes">
+        <a class="botao" href={hrefAgendar}><Icone nome="agenda" tamanho={20} />Agendar consulta</a>
+        <a class="txtlink" href="#como">Entenda como funciona</a>
+      </div>
+      <p class="whatsapp">
+        Ou fale pelo WhatsApp, <a href={escritorio.linkWhatsApp} target="_blank" rel="noopener" data-evento="clique_whatsapp">{escritorio.telefoneExibicao}</a>. {escritorio.prazoResposta}
+      </p>
+    </div>
+  </div>
+  <div class="lado">
+    <p class="onde">
+      Atendimento presencial em {e.cidade}/{e.uf} e online, para pessoas, famílias e pequenos negócios.
+    </p>
+    {/* Lugar do relógio: a Tarefa 8 troca pelo componente Relogio. */}
+    <div class="relogio" data-relogio><span>{textoAtendimento()}</span></div>
+  </div>
+</section>
+
+<style>
+  .abertura {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding: 56px var(--pad) 48px;
+  }
+  .principal {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .lead {
+    max-width: 48ch;
+    font-size: 19px;
+    line-height: 30px;
+  }
+  .chamada {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 28px;
+  }
+  .acoes .txtlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .whatsapp {
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .whatsapp a {
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+  .lado {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .onde {
+    max-width: 24ch;
+  }
+  .relogio {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  @media (min-width: 641px) {
+    .abertura {
+      padding: 96px var(--pad) 72px;
+    }
+    .acoes {
+      gap: 20px 36px;
+    }
+  }
+  @media (min-width: 1001px) {
+    .abertura {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+    }
+    .principal {
+      grid-column: 6 / 13;
+      grid-row: 1;
+    }
+    .lado {
+      grid-column: 1 / 5;
+      grid-row: 1;
+      justify-content: space-between;
+    }
+  }
+</style>

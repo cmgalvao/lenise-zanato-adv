@@ -1,0 +1,104 @@
+---
+import Icone from '../Icone.astro';
+import { escritorio } from '../../data/escritorio';
+import { hrefAgendar } from '../../data/menu';
+import { textoAtendimento } from '../../lib/horario';
+---
+
+{/* A lista de Contatos fica uma vez só, no rodapé, logo abaixo desta seção. */}
+<section class="contato" data-secao="contato">
+  <h2 class="say xl">
+    Vamos conversar sobre o seu caso? <em>A primeira mensagem é só para entender o que está acontecendo.</em>
+  </h2>
+  <div class="acoes">
+    <a class="botao" href={hrefAgendar}><Icone nome="agenda" tamanho={20} />Agendar consulta</a>
+    <a class="txtlink" href={escritorio.linkWhatsApp} target="_blank" rel="noopener" data-evento="clique_whatsapp">Prefiro falar pelo WhatsApp</a>
+  </div>
+  {/* Lugar do relógio: a Tarefa 8 troca pelo componente Relogio. */}
+  <div class="relogio" data-relogio><span>{textoAtendimento()}</span></div>
+  <p class="mast2" aria-hidden="true" data-nome-gigante>Lenise Zanato</p>
+</section>
+
+<script>
+  import '../../scripts/nome-gigante.ts';
+</script>
+
+<style>
+  .contato {
+    container-type: inline-size;
+    padding: 80px var(--pad) 40px;
+    overflow-x: clip;
+  }
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 28px;
+    margin-top: 40px;
+  }
+  .acoes .txtlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .relogio {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  /* O nome gigante em Warm Dust fecha a página, como na demonstração. É só desenho. */
+  .mast2 {
+    display: inline-block;
+    margin: 80px 0 0 -0.05em;
+    color: var(--warm-dust);
+    font-family: var(--font-brand);
+    font-weight: 500;
+    /* "Lenise Zanato" mede 5,68 vezes o tamanho da fonte: 17,4% da largura do bloco deixa uma folga pequena. */
+    font-size: calc((100vw - 2 * var(--pad)) * 0.169);
+    font-size: 17.4cqw;
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  @media (min-width: 641px) {
+    .contato {
+      padding-top: 120px;
+    }
+    .acoes {
+      gap: 20px 40px;
+      margin-top: 56px;
+    }
+    .mast2 {
+      margin-top: 120px;
+    }
+  }
+  @media (min-width: 1001px) {
+    .contato {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+      align-items: center;
+    }
+    .say {
+      grid-column: 1 / 10;
+    }
+    .acoes {
+      grid-column: 1 / 9;
+    }
+    .relogio {
+      grid-column: 9 / 13;
+      margin-top: 56px;
+    }
+    .mast2 {
+      grid-column: 1 / 13;
+      justify-self: start;
+    }
+  }
+</style>

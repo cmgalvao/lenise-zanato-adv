@@ -62,6 +62,122 @@ em {
   --rule: rgba(74, 52, 40, 0.22);
 }
 
+/* Âncoras da página não ficam embaixo da barra de cima, que é fixa (cerca de 65 px). */
+main [id] {
+  scroll-margin-top: 88px;
+}
+
+/* Títulos em duas vozes: Open Sans que continua em Gelasio itálico */
+.say {
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.say em {
+  letter-spacing: -0.01em;
+}
+
+.say.xl {
+  font-size: clamp(40px, 4.6vw, 72px);
+  line-height: 1.04;
+}
+
+.say.l {
+  font-size: clamp(32px, 3.4vw, 52px);
+  line-height: 1.1;
+}
+
+/* Botão laranja, sempre sobre o verde. No celular ocupa a largura toda; maior, ganha o fio reto do logotipo à direita. */
+.botao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 18px 30px;
+  background: var(--accent);
+  color: var(--branco);
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.botao svg {
+  flex: none;
+}
+
+@media (min-width: 641px) {
+  .botao {
+    display: inline-flex;
+    width: auto;
+  }
+
+  .botao::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    width: 20px;
+    height: 1.5px;
+    margin-top: -0.75px;
+    background: var(--accent);
+    transition: width 0.2s;
+  }
+
+  .botao:hover::after {
+    width: 30px;
+  }
+}
+
+.txtlink {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+
+.txtlink:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Sinal de + das listas que abrem; vira − quando o item está aberto. */
+.mais {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.mais::before,
+.mais::after {
+  content: '';
+  position: absolute;
+  background: var(--ink);
+  transition: transform 0.2s;
+}
+
+.mais::before {
+  left: 0;
+  top: 6.25px;
+  width: 14px;
+  height: 1.5px;
+}
+
+.mais::after {
+  left: 6.25px;
+  top: 0;
+  width: 1.5px;
+  height: 14px;
+}
+
+details[open] > summary .mais::after {
+  transform: scaleY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

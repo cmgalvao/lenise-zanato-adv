@@ -47,13 +47,12 @@ if (menu) {
   });
 }
 
-// Páginas com o nome gigante: a barra de cima só aparece quando ele sai da tela.
+// Páginas com o nome gigante: a barra de cima, escondida pelo CSS, aparece quando ele sai da tela.
 const topo = document.querySelector<HTMLElement>('[data-barra-topo]');
 const gigante = document.querySelector('[data-topo-gigante]');
 if (topo && gigante) {
-  topo.setAttribute('data-oculta', '');
   new IntersectionObserver(([entrada]) => {
-    if (entrada) topo.toggleAttribute('data-oculta', entrada.isIntersecting);
+    if (entrada) topo.toggleAttribute('data-visivel', !entrada.isIntersecting);
   }).observe(gigante);
 }
 

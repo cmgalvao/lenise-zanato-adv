@@ -1,0 +1,191 @@
+---
+// Os 4 passos e os desenhos da demonstração. O destaque, que lá era laranja, vai em Verde Oliva:
+// laranja não entra em traço sobre o fundo claro.
+const passos = [
+  {
+    titulo: 'Primeira',
+    destaque: 'conversa',
+    texto: 'Você conta o que está acontecendo, por telefone, online ou no escritório.',
+    desenho:
+      '<line class="tracejado" x1="-20" y1="100" x2="320" y2="100"/><rect x="70" y="50" width="90" height="62"/><rect class="acento" x="140" y="88" width="90" height="62"/><path d="M92 112v18l18-18"/>',
+  },
+  {
+    titulo: 'Análise',
+    destaque: 'do caso',
+    texto: 'Estudo os documentos e a legislação e aponto as alternativas possíveis.',
+    desenho:
+      '<line class="tracejado" x1="-20" y1="100" x2="320" y2="100"/><circle cx="140" cy="92" r="52"/><path d="M178 130l42 42"/><circle class="cheio" cx="140" cy="92" r="3"/>',
+  },
+  {
+    titulo: 'Estratégia',
+    destaque: 'e contrato',
+    texto: 'Definimos juntos o caminho e formalizamos os honorários por escrito.',
+    desenho:
+      '<line class="tracejado" x1="-20" y1="100" x2="320" y2="100"/><path d="M50 150V100h100V50h100"/><circle class="cheio" cx="50" cy="150" r="4"/><rect class="acento" x="244" y="44" width="12" height="12"/><path class="acento" d="M30 70V30h40"/>',
+  },
+  {
+    titulo: 'Acompanhamento',
+    destaque: 'constante',
+    texto: 'Você recebe notícias a cada movimentação e sabe sempre o próximo passo.',
+    desenho:
+      '<line class="tracejado" x1="-20" y1="100" x2="320" y2="100"/><circle cx="150" cy="100" r="64"/><circle class="acento" cx="150" cy="100" r="40"/><circle class="cheio" cx="150" cy="100" r="3"/>',
+  },
+];
+---
+
+<section class="como" id="como" data-secao="como-funciona">
+  <div class="cabeca">
+    <h2 class="say l">Como <em>funciona</em></h2>
+    <p class="sub">O processo se adapta a você, não o contrário.</p>
+  </div>
+  <ol class="passos" data-passos>
+    {
+      passos.map((p, i) => (
+        <li class="passo">
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <div class="desenho" aria-hidden="true">
+            <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" focusable="false" set:html={p.desenho} />
+          </div>
+          <h3>{p.titulo} <em>{p.destaque}</em></h3>
+          <p>{p.texto}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  import '../../scripts/como-funciona.ts';
+</script>
+
+<style>
+  .como {
+    padding: 88px var(--pad);
+  }
+  .cabeca {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .sub {
+    max-width: 30ch;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .passos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .passo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 380px;
+    padding: 20px;
+    background: var(--cream-field);
+    color: var(--soil-brown);
+  }
+  .n {
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .desenho {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 22%;
+    height: 36%;
+  }
+  .desenho svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .desenho :global(:is(path, circle, line, rect)) {
+    fill: none;
+    stroke: var(--soil-brown);
+    stroke-width: 1.2;
+  }
+  .desenho :global(.cheio) {
+    fill: var(--soil-brown);
+    stroke: none;
+  }
+  .desenho :global(.acento) {
+    stroke: var(--verde-oliva);
+  }
+  .desenho :global(.tracejado) {
+    stroke-dasharray: 4 5;
+    opacity: 0.7;
+  }
+  h3 {
+    margin-top: auto;
+    font-size: 26px;
+    line-height: 30px;
+    font-weight: 400;
+  }
+  h3 em {
+    display: block;
+    font-size: 28px;
+  }
+  .passo p {
+    max-width: 34ch;
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 23px;
+  }
+
+  @media (min-width: 641px) {
+    .como {
+      padding: 120px var(--pad) 140px;
+    }
+    .cabeca {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--g);
+    }
+    .passos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .passo {
+      height: 460px;
+    }
+  }
+  @media (min-width: 1001px) {
+    .passos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: end;
+      height: 640px;
+    }
+    .passo {
+      height: 100%;
+    }
+  }
+  /* As colunas sobem uma vez ao entrar na tela: só no desktop, com JavaScript e sem "reduzir movimento". */
+  @media (min-width: 1001px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .passo {
+      transition: height 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .desenho {
+      transition: opacity 0.6s 0.5s;
+    }
+    .passos:not([data-visto]) .passo:nth-child(1) {
+      height: 78%;
+    }
+    .passos:not([data-visto]) .passo:nth-child(2) {
+      height: 58%;
+    }
+    .passos:not([data-visto]) .passo:nth-child(3) {
+      height: 46%;
+    }
+    .passos:not([data-visto]) .passo:nth-child(4) {
+      height: 38%;
+    }
+    .passos:not([data-visto]) .desenho {
+      opacity: 0;
+    }
+  }
+</style>

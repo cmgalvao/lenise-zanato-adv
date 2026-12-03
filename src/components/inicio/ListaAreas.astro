@@ -1,0 +1,166 @@
+---
+import Icone from '../Icone.astro';
+import { escritorio } from '../../data/escritorio';
+
+// Provisório: textos curtos da demonstração. A Tarefa 7 troca pela coleção `areas`.
+const textos: Record<string, { rotulo: string; resumo: string }> = {
+  previdenciario: {
+    rotulo: 'INSS e processos',
+    resumo:
+      'Aposentadorias, auxílio por incapacidade, BPC/LOAS, pensão por morte e revisão de benefícios, do pedido no INSS ao processo na Justiça.',
+  },
+  consumidor: {
+    rotulo: 'Consultoria e processos',
+    resumo: 'Cobranças indevidas, produtos com defeito, problemas com serviços, bancos e planos de saúde.',
+  },
+  familia: {
+    rotulo: 'Consultoria e processos',
+    resumo:
+      'Divórcio, guarda, convivência, pensão alimentícia e partilha de bens. Situações delicadas, tratadas com cuidado e discrição.',
+  },
+  trabalhista: {
+    rotulo: 'Consultoria e processos',
+    resumo: 'Orientação a empregados e empregadores, acordos, rescisões e reclamações trabalhistas.',
+  },
+};
+---
+
+<section class="areas light" id="areas" data-secao="areas">
+  <div class="cabeca">
+    <h2 class="say l">Áreas de <em>atuação</em></h2>
+    <p>
+      Toque em uma área para ver como posso ajudar. Não encontrou a sua? <a class="txtlink" href="/contato">Fale comigo</a>.
+    </p>
+  </div>
+  <div class="lista">
+    {
+      escritorio.areas.map((area, i) => (
+        <details class="area" open={i === 0}>
+          <summary>
+            {/* A Tarefa 9 dá a este título o view-transition-name da página da área. */}
+            <h3 class="area-nome" data-area={area.slug}>{area.nome}</h3>
+            <span class="meta">
+              <span class="rotulo">{textos[area.slug].rotulo}</span>
+              <i class="mais" aria-hidden="true" />
+            </span>
+          </summary>
+          <div class="corpo">
+            <Icone nome={area.icone} tamanho={32} class="icone" />
+            <div class="texto">
+              <p>{textos[area.slug].resumo}</p>
+              <a class="txtlink" href={`/areas/${area.slug}`}>Ver a página de {area.nome}</a>
+            </div>
+          </div>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .areas {
+    padding: 88px var(--pad);
+    background: var(--cream-field);
+  }
+  .cabeca p {
+    max-width: 32ch;
+    margin-top: 24px;
+  }
+  .lista {
+    margin-top: 40px;
+    border-top: 1px solid var(--ink);
+  }
+  .area {
+    border-bottom: 1px solid var(--rule);
+  }
+  summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--g);
+    padding: 22px 0;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  h3 {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(26px, 2.6vw, 38px);
+    line-height: 1.15;
+  }
+  summary:hover h3 {
+    color: var(--verde-oliva);
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .rotulo {
+    display: none;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: right;
+  }
+  .corpo {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    padding: 0 0 28px;
+  }
+  .corpo :global(.icone) {
+    color: var(--verde-oliva);
+  }
+  .texto p {
+    max-width: 56ch;
+  }
+  .texto a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+  }
+
+  /* Ao abrir, o ícone se desenha. */
+  @media (prefers-reduced-motion: no-preference) {
+    .area[open] .corpo :global(.icone :is(path, circle, rect, line)) {
+      stroke-dasharray: 100;
+      animation: icone-desenha 0.9s 0.05s cubic-bezier(0.65, 0, 0.25, 1) both;
+    }
+  }
+  @keyframes icone-desenha {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (min-width: 641px) {
+    .areas {
+      padding: 140px var(--pad);
+    }
+    .rotulo {
+      display: inline;
+    }
+  }
+  @media (min-width: 1001px) {
+    .areas {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+    }
+    .cabeca {
+      grid-column: 1 / 5;
+    }
+    .lista {
+      grid-column: 6 / 13;
+      margin-top: 0;
+    }
+  }
+</style>

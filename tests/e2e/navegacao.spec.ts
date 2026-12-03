@@ -1,4 +1,13 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+/** Na página inicial a barra de cima só aparece depois do nome gigante: rola até lá. */
+async function mostrarBarraTopo(page: Page) {
+  await page.evaluate(() => {
+    const gigante = document.querySelector('[data-topo-gigante]');
+    if (gigante) window.scrollTo(0, gigante.getBoundingClientRect().bottom + window.scrollY + 40);
+  });
+  await expect(page.locator('[data-barra-topo]')).toBeVisible();
+}
 
 test.describe('navegação', () => {
   test.beforeEach(async ({ page }) => {
@@ -7,6 +16,7 @@ test.describe('navegação', () => {
 
   test('menu do celular: abre, move o foco, fecha com Esc e devolve o foco', async ({ page }, info) => {
     test.skip(info.project.name !== 'celular', 'só no celular');
+    await mostrarBarraTopo(page);
     const botao = page.locator('[data-barra-topo] [data-abre-menu]');
     const menu = page.locator('dialog#menu');
     await expect(botao).toHaveAttribute('aria-expanded', 'false');
@@ -28,6 +38,7 @@ test.describe('navegação', () => {
 
   test('menu do celular: itens numerados e página atual marcada', async ({ page }, info) => {
     test.skip(info.project.name !== 'celular', 'só no celular');
+    await mostrarBarraTopo(page);
     await page.locator('[data-barra-topo] [data-abre-menu]').click();
     const itens = page.locator('dialog#menu ol > li');
     await expect(itens).toHaveCount(8);
@@ -49,7 +60,7 @@ test.describe('navegação', () => {
   test('barra de agendar: oculta no desktop', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'só no desktop');
     await expect(page.locator('[data-barra-agendar]')).toBeHidden();
-    await expect(page.locator('[data-barra-topo]')).toBeVisible();
+    await mostrarBarraTopo(page);
     await expect(page.locator('[data-barra-topo]').getByRole('link', { name: 'Agendar consulta' })).toHaveAttribute(
       'href',
       '/contato#formulario',

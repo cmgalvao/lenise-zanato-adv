@@ -1,4 +1,4 @@
-import { escritorio } from '../data/escritorio';
+import { escritorio, type Escritorio } from '../data/escritorio';
 
 export type EstadoAtendimento = {
   tipo: 'aberto' | 'almoco' | 'antes' | 'fechado';
@@ -28,6 +28,22 @@ function minutos(hhmm: string): number {
 function falado(hhmm: string): string {
   const [h, m] = hhmm.split(':').map(Number);
   return m === 0 ? `${h}h` : `${h}h${String(m).padStart(2, '0')}`;
+}
+
+const NOMES_DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+
+function listaDeDias(dias: number[]): string {
+  const nomes = dias.map((d) => NOMES_DIAS[d]);
+  const seguidos = dias.length > 2 && dias.every((d, i) => i === 0 || d === dias[i - 1] + 1);
+  if (seguidos) return `${nomes[0]} a ${nomes[nomes.length - 1]}`;
+  return nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}` : nomes[0];
+}
+
+/** Horário por extenso, por exemplo "Segunda a sexta, das 8h às 12h e das 13h30 às 17h30". */
+export function textoAtendimento(atendimento: Escritorio['atendimento'] = escritorio.atendimento): string {
+  const dias = listaDeDias(atendimento.dias);
+  const turnos = atendimento.turnos.map((t) => `das ${falado(t.inicio)} às ${falado(t.fim)}`).join(' e ');
+  return `${dias.charAt(0).toUpperCase()}${dias.slice(1)}, ${turnos}`;
 }
 
 export function estadoAtendimento(agora: Date): EstadoAtendimento {

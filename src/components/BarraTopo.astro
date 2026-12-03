@@ -137,10 +137,20 @@ const { caminho } = Astro.props;
       }
     }
   }
-  /* Páginas com o nome gigante: a barra só aparece depois que ele sai da tela. */
-  .topo[data-oculta] {
-    visibility: hidden;
-    transform: translateY(-100%);
+  /*
+   * Páginas com o nome gigante: com JavaScript, a barra fica por cima da página, sem ocupar lugar no topo,
+   * e começa escondida; o script a mostra quando o nome sai da tela. Sem JavaScript, fica no lugar de sempre.
+   */
+  @media (scripting: enabled) {
+    :global(body:has([data-topo-gigante])) .topo {
+      position: fixed;
+      left: 0;
+      right: 0;
+    }
+    :global(body:has([data-topo-gigante])) .topo:not([data-visivel]) {
+      visibility: hidden;
+      transform: translateY(-100%);
+    }
   }
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .topo {

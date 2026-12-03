@@ -1,0 +1,85 @@
+---
+import Logo from '../Logo.astro';
+---
+
+<div class="faixa" data-secao="faixa" aria-hidden="true">
+  {/* Lugar da foto, já em 3:2: a Tarefa 10 troca pelo componente Foto. */}
+  <div class="foto"><span>Espaço para foto do escritório ou de Lenise Zanato</span></div>
+  <div class="linhas">
+    <svg preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <pattern id="faixa-linhas" width="120" height="28" patternUnits="userSpaceOnUse">
+          <path d="M0 14h120"></path>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#faixa-linhas)"></rect>
+    </svg>
+  </div>
+  <div class="marca"><Logo versao="principal" class="logo" /></div>
+</div>
+
+<style>
+  .faixa {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--g);
+    padding: 0 var(--pad);
+  }
+  .faixa > div {
+    position: relative;
+    overflow: hidden;
+  }
+  .foto {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 3 / 2;
+    padding: 20px;
+    background: var(--warm-dust);
+    color: var(--soil-brown);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .linhas,
+  .marca {
+    aspect-ratio: 1;
+  }
+  .linhas {
+    background: var(--cream-field);
+  }
+  .linhas svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .linhas path {
+    fill: none;
+    stroke: var(--verde-oliva);
+    stroke-width: 1.5;
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--warm-dust);
+  }
+  .marca :global(.logo) {
+    width: min(62%, 240px);
+    height: auto;
+  }
+
+  /* A altura da faixa vem da foto em 3:2; as outras duas peças acompanham. */
+  @media (min-width: 641px) {
+    .faixa {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+    .foto {
+      grid-column: auto;
+    }
+    .linhas,
+    .marca {
+      aspect-ratio: auto;
+    }
+  }
+</style>

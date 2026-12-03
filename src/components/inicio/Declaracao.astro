@@ -1,0 +1,99 @@
+---
+// Fio do labirinto, da "Situação" à "Solução". Por enquanto fica parado; a Tarefa 8 o endireita com a rolagem.
+const LABIRINTO = 'M0 60 H40 V20 H90 V100 H60 V75 H130 V30 H170 V90 H210 V60 H600';
+---
+
+<section class="declaracao light" data-secao="declaracao">
+  <p class="say l">
+    Um problema jurídico não precisa ser um labirinto.
+    <em>Primeiro entendemos onde você está, depois traçamos o caminho mais claro até onde precisa chegar.</em>
+  </p>
+  <p class="nota">
+    Consultoria para prevenir problemas e atuação em processos quando eles já existem, sempre com você informado.
+  </p>
+  <div class="caminho">
+    <span class="de">Situação</span>
+    <svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-labirinto>
+      <path d={LABIRINTO}></path>
+    </svg>
+    <span class="ate">Solução</span>
+  </div>
+</section>
+
+<style>
+  /* Fundo claro (Cream Field), texto em Soil Brown e o itálico em Verde Oliva. Nada de laranja aqui. */
+  .declaracao {
+    margin-top: 56px;
+    padding: 88px var(--pad) 120px;
+    background: var(--cream-field);
+  }
+  .declaracao em {
+    color: var(--verde-oliva);
+  }
+  .nota {
+    margin-top: 40px;
+    font-size: 19px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+  .caminho {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'de . ate'
+      'fio fio fio';
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 48px;
+    font-size: 19px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+  .de {
+    grid-area: de;
+  }
+  .ate {
+    grid-area: ate;
+  }
+  svg {
+    grid-area: fio;
+    width: 100%;
+    height: 64px;
+    overflow: visible;
+  }
+  path {
+    fill: none;
+    stroke: var(--verde-oliva);
+    stroke-width: 1.5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    vector-effect: non-scaling-stroke;
+  }
+
+  @media (min-width: 641px) {
+    .declaracao {
+      margin-top: 96px;
+      padding-top: 140px;
+    }
+  }
+  @media (min-width: 1001px) {
+    .declaracao {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--g);
+    }
+    .say {
+      grid-column: 1 / 11;
+    }
+    .nota {
+      grid-column: 1 / 5;
+      margin-top: 64px;
+    }
+    .caminho {
+      grid-column: 7 / 13;
+      grid-template-areas: 'de fio ate';
+      align-self: center;
+      margin-top: 64px;
+    }
+  }
+</style>

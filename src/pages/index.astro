@@ -1,28 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
+import Topo from '../components/inicio/Topo.astro';
+import Abertura from '../components/inicio/Abertura.astro';
+import FaixaImagens from '../components/inicio/FaixaImagens.astro';
+import Declaracao from '../components/inicio/Declaracao.astro';
+import ComoFunciona from '../components/inicio/ComoFunciona.astro';
+import ListaAreas from '../components/inicio/ListaAreas.astro';
+import SobreResumo from '../components/inicio/SobreResumo.astro';
+import Duvidas from '../components/inicio/Duvidas.astro';
+import ContatoInicio from '../components/inicio/ContatoInicio.astro';
+
+const descricao =
+  'Lenise Zanato Advocacia em Frederico Westphalen/RS: Direito Previdenciário, do Consumidor, de Família e Trabalhista, com atendimento presencial e online.';
 ---
 
-<!-- Conteúdo provisório: a Tarefa 6 substitui esta página. -->
 <Base
   titulo="Lenise Zanato Advocacia | Advogada em Frederico Westphalen/RS"
-  descricao="Lenise Zanato Advocacia atende em Frederico Westphalen/RS e online, nas áreas Previdenciária, do Consumidor, de Família e Trabalhista."
+  descricao={descricao}
   caminho="/"
   paginaInicial
 >
-  <section class="provisorio">
-    <h1>Lenise Zanato Advocacia</h1>
-  </section>
-  <section class="provisorio" id="duvidas">
-    <h2>Dúvidas</h2>
-  </section>
-  <section class="provisorio">
-    <h2>Áreas de atuação</h2>
-  </section>
+  <Topo />
+  <Abertura />
+  <FaixaImagens />
+  <Declaracao />
+  <ComoFunciona />
+  <ListaAreas />
+  <SobreResumo />
+  <Duvidas />
+  <ContatoInicio />
 </Base>
-
-<style>
-  .provisorio {
-    min-height: 90vh;
-    padding: var(--space-8) var(--pad);
-  }
-</style>
