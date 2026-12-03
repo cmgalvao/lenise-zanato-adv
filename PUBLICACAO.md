@@ -4,15 +4,31 @@ Este guia leva o site do computador até o endereço `https://www.lenisezanatoad
 
 Os dados de acesso do domínio ficam com o Carlos. Não escreva senhas neste arquivo nem no código.
 
+## Fluxo de trabalho: homologação no GitHub, publicação oficial na Netlify
+
+Todo envio para a branch `main` do repositório `https://github.com/cmgalvao/lenise-zanato-adv` (público) publica uma **versão de homologação** no GitHub Pages, em `https://cmgalvao.github.io/lenise-zanato-adv/`. A Lenise revisa e aprova ali. O repositório também é o backup do código. A publicação oficial na Netlify vem depois da aprovação e não tem nenhuma das limitações abaixo.
+
+A homologação é montada por `.github/workflows/homologacao.yml` e usa `scripts/homologacao.mjs`. Diferenças em relação ao site oficial:
+
+- Fica numa subpasta (`/lenise-zanato-adv`), e o script ajusta os links.
+- Leva `noindex` e `robots.txt` com `Disallow: /`, para o Google não listar texto em revisão.
+- Não tem Google Analytics: a build do GitHub não recebe `PUBLIC_GA4_ID`. O ID só entra na Netlify, passo 7.
+- O formulário não envia (o GitHub Pages não tem Netlify Forms). A página mostra um aviso no formulário.
+- Os cabeçalhos de segurança e de cache do `netlify.toml` não valem no GitHub Pages.
+
+Uma vez só, no GitHub: em **Settings**, **Pages**, escolha **Source: GitHub Actions**. Depois disso, cada `git push` na `main` publica sozinho; acompanhe em **Actions**.
+
+Regra para não vazar nada: o repositório é público, então nunca coloque senhas, dados de acesso ou a pasta `Dominio/` nele.
+
 ## Antes de começar
 
 Veja a lista "Pendências antes de publicar" no fim deste guia. Algumas coisas dependem de respostas da Lenise.
 
-## 1. Criar o repositório privado no GitHub e enviar o código
+## 1. Enviar o código ao repositório do GitHub
 
 O repositório é a pasta do site guardada na internet. A Netlify lê o código dali.
 
-1. Entre no GitHub e crie um repositório novo. Escolha a opção **Private** (privado).
+1. O repositório já existe: `https://github.com/cmgalvao/lenise-zanato-adv` (público, por causa do plano gratuito do GitHub). A Netlify consegue ler repositório público.
 2. Não marque a criação de README nem de outros arquivos.
 3. A branch publicada é a `main`, e ela precisa conter o site. Hoje o site está na branch `site-v1`, então junte a `site-v1` à `main` antes de enviar (`git checkout main`, depois `git merge site-v1`). Confira que a `main` tem o `package.json`.
 4. No computador, dentro da pasta do site, envie o código com os comandos que o GitHub mostra na página do repositório novo. Eles começam com `git remote add origin` e terminam com `git push`. Atenção: não rode `git branch -M main` estando em outra branch, porque isso renomeia a branch em que você está. Rode esse comando só depois de `git checkout main`.
