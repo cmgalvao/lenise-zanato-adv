@@ -1,0 +1,45 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Versão LTS fixada do Node para o build da Netlify.
+  NODE_VERSION = "24"
+
+# --- Redirecionamentos ---------------------------------------------------
+# Página 404 personalizada: o Astro gera dist/404.html e a Netlify a serve
+# sozinha para endereços que não existem. Não precisa de regra aqui.
+
+# O endereço sem www vai para o www.
+[[redirects]]
+  from = "https://lenisezanatoadvocacia.com.br/*"
+  to = "https://www.lenisezanatoadvocacia.com.br/:splat"
+  status = 301
+  force = true
+
+# Só ative este bloco depois que o site existir na Netlify, trocando
+# NOME-DO-SITE pelo nome real (veja o passo 5 do PUBLICACAO.md).
+# [[redirects]]
+#   from = "https://NOME-DO-SITE.netlify.app/*"
+#   to = "https://www.lenisezanatoadvocacia.com.br/:splat"
+#   status = 301
+#   force = true
+
+# --- Cabeçalhos ----------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+
+# Cache: os arquivos de /_astro (scripts, estilos e fontes) têm o conteúdo
+# no nome e nunca mudam. O HTML não ganha regra própria: o padrão da Netlify
+# já é "public, max-age=0, must-revalidate", e duas regras de Cache-Control
+# sobrepostas (/* e /_astro/*) poderiam se misturar.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
