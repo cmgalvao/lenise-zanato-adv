@@ -82,3 +82,31 @@ test('o banner tem link para a política', async ({ page }) => {
     '/politica-de-privacidade',
   );
 });
+
+test('Aceitar, Recusar e Aceitar de novo na mesma página: um só gtag.js e cookies _ga apagados', async ({ page }) => {
+  const pedidos = await interceptar(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Aceitar' }).click();
+  await expect.poll(() => pedidos.length).toBe(1);
+  await page.evaluate(() => {
+    document.cookie = '_ga=GA1.1.1.1; path=/';
+    document.cookie = '_ga_TESTE=GS1.1.1.1; path=/';
+  });
+  await page.getByRole('button', { name: 'Preferências de cookies' }).click();
+  await page.getByRole('button', { name: 'Recusar' }).click();
+  expect(await page.evaluate(() => document.cookie)).not.toMatch(/_ga/);
+  await page.getByRole('button', { name: 'Preferências de cookies' }).click();
+  await page.getByRole('button', { name: 'Aceitar' }).click();
+  await page.waitForTimeout(ESPERA_SEM_PEDIDO_MS);
+  expect(pedidos.filter((u) => u.includes('/gtag/js'))).toHaveLength(1);
+  expect(await page.evaluate(() => document.querySelectorAll('script[src*="googletagmanager"]').length)).toBe(1);
+});
+
+test('Aceitar pelo teclado no banner inicial não deixa o foco no body', async ({ page }) => {
+  await interceptar(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Aceitar' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('region', { name: 'Cookies' })).toBeHidden();
+  expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY');
+});

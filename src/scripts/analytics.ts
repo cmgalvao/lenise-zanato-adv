@@ -14,7 +14,8 @@ declare global {
 }
 
 let idAtivo = '';
-let gaCarregado = false;
+let gaCarregado = false; // GA ativo (coleta permitida)
+let scriptInjetado = false;
 let leadEnviado = false;
 
 function iniciarGtag(): void {
@@ -43,8 +44,9 @@ export function carregarGA(id: string): void {
   if (!id) return;
   idAtivo = id;
   window[`ga-disable-${id}`] = false;
-  if (gaCarregado) {
+  if (scriptInjetado) {
     window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    gaCarregado = true;
     enviarLeadSeObrigado();
     return;
   }
@@ -62,6 +64,7 @@ export function carregarGA(id: string): void {
   document.head.appendChild(script);
   window.gtag('js', new Date());
   window.gtag('config', id);
+  scriptInjetado = true;
   gaCarregado = true;
   enviarLeadSeObrigado();
 }
@@ -97,16 +100,20 @@ const id = banner?.dataset.ga4 ?? '';
 
 if (banner && id) {
   let abridor: HTMLElement | null = null;
+  let focoAnterior: HTMLElement | null = null;
 
   const mostrar = (): void => {
     banner.hidden = false;
   };
   const esconder = (): void => {
     banner.hidden = true;
-    if (abridor) {
-      abridor.focus();
-      abridor = null;
+    const destino = abridor ?? focoAnterior ?? document.getElementById('conteudo');
+    abridor = null;
+    focoAnterior = null;
+    if (destino && !destino.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(destino.tagName)) {
+      destino.setAttribute('tabindex', '-1');
     }
+    destino?.focus({ preventScroll: true });
   };
 
   // Eventos de clique: um único ouvinte no documento.
@@ -135,5 +142,11 @@ if (banner && id) {
 
   const escolha = lerConsentimento(localStorage);
   if (escolha === 'aceito') carregarGA(id);
-  else if (escolha === null) mostrar();
+  else if (escolha === null) {
+    // Sem foco no carregamento; só guarda onde o visitante estiver quando decidir.
+    mostrar();
+    banner.addEventListener('focusin', (e) => {
+      if (!banner.contains(e.relatedTarget as Node) && e.relatedTarget instanceof HTMLElement) focoAnterior = e.relatedTarget;
+    });
+  }
 }

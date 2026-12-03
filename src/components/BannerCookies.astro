@@ -13,10 +13,10 @@ const id = import.meta.env.PUBLIC_GA4_ID;
         <a href="/politica-de-privacidade">política de privacidade</a>.
       </p>
       <div class="botoes">
-        <button type="button" class="botao aceitar" data-cookies-aceitar>
+        <button type="button" class="opcao aceitar" data-cookies-aceitar>
           Aceitar
         </button>
-        <button type="button" class="botao recusar" data-cookies-recusar>
+        <button type="button" class="opcao recusar" data-cookies-recusar>
           Recusar
         </button>
       </div>
@@ -41,7 +41,7 @@ const id = import.meta.env.PUBLIC_GA4_ID;
   }
   .banner:focus-visible,
   .banner a:focus-visible,
-  .botao:focus-visible {
+  .opcao:focus-visible {
     outline: 2px solid var(--cream-field);
     outline-offset: 2px;
   }
@@ -57,16 +57,21 @@ const id = import.meta.env.PUBLIC_GA4_ID;
     line-height: 22px;
   }
   .texto a {
-    display: inline-block;
-    padding: 11px 0;
+    position: relative;
     text-underline-offset: 3px;
+  }
+  /* Área de toque de 44 px sem mexer na altura da linha. */
+  .texto a::after {
+    content: '';
+    position: absolute;
+    inset: -11px 0;
   }
   .botoes {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
-  .botao {
+  .opcao {
     min-height: 48px;
     padding: 0 12px;
     border: 2px solid var(--cream-field);
