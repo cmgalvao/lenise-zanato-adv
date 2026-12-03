@@ -1,0 +1,68 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Seo from '../components/Seo.astro';
+import { schemaEscritorio, type Trilha, schemaTrilha } from '../lib/schema';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  caminho: string;
+  imagemOg?: string;
+  trilha?: Trilha[];
+  schemas?: object[];
+  semIndice?: boolean;
+  paginaInicial?: boolean;
+}
+
+const { titulo, descricao, caminho, imagemOg, trilha, schemas = [], semIndice = false, paginaInicial = false } =
+  Astro.props;
+
+const blocos = [schemaEscritorio(), ...(trilha && !paginaInicial ? [schemaTrilha(trilha)] : []), ...schemas];
+const jsonLd = blocos.map((b) => JSON.stringify(b).replace(/</g, '\\u003c'));
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <Seo titulo={titulo} descricao={descricao} caminho={caminho} imagemOg={imagemOg} semIndice={semIndice} />
+    {jsonLd.map((j) => <script type="application/ld+json" set:html={j} />)}
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <main id="conteudo" data-pagina-inicial={paginaInicial ? '' : undefined}>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  .pular {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    padding: 12px 16px;
+    min-height: 44px;
+    background: var(--ink);
+    color: var(--surface);
+    transform: translateY(-100%);
+  }
+
+  .pular:focus {
+    transform: none;
+    outline: 2px solid var(--surface);
+    outline-offset: -4px;
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import { escritorio } from '../data/escritorio';
+import { SITE, urlAbsoluta } from '../lib/schema';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  caminho: string;
+  imagemOg?: string;
+  semIndice?: boolean;
+}
+
+const { titulo, descricao, caminho, imagemOg = '/og/inicio.png', semIndice = false } = Astro.props;
+const canonical = urlAbsoluta(caminho);
+const imagem = imagemOg.startsWith('http') ? imagemOg : `${SITE}${imagemOg}`;
+---
+
+<title>{titulo}</title>
+<meta name="description" content={descricao} />
+<link rel="canonical" href={canonical} />
+{semIndice && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content={escritorio.nome} />
+<meta property="og:title" content={titulo} />
+<meta property="og:description" content={descricao} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imagem} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={titulo} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={titulo} />
+<meta name="twitter:description" content={descricao} />
+<meta name="twitter:image" content={imagem} />

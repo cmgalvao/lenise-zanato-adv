@@ -1,0 +1,90 @@
+import { describe, expect, it } from 'vitest';
+import {
+  schemaEscritorio,
+  schemaFaq,
+  schemaListaAreas,
+  schemaPessoa,
+  schemaServico,
+  schemaTrilha,
+} from '../../src/lib/schema';
+import { escritorio } from '../../src/data/escritorio';
+
+describe('schemaEscritorio', () => {
+  const s: any = schemaEscritorio();
+
+  it('tem os tipos LegalService e Attorney', () => {
+    expect(s['@type']).toEqual(['LegalService', 'Attorney']);
+  });
+
+  it('traz o endereço postal', () => {
+    expect(s.address.postalCode).toBe('98400-000');
+    expect(s.address.addressLocality).toBe('Frederico Westphalen');
+  });
+
+  it('traz os dois turnos de segunda a sexta', () => {
+    const h = s.openingHoursSpecification;
+    expect(h).toHaveLength(2);
+    for (const item of h) {
+      expect(item.dayOfWeek).toEqual(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']);
+    }
+    expect([h[0].opens, h[0].closes]).toEqual(['08:00', '12:00']);
+    expect([h[1].opens, h[1].closes]).toEqual(['13:30', '17:30']);
+  });
+
+  it('traz telefone, sameAs, geo e hasMap', () => {
+    expect(s.telephone).toBe('+55-55-99188-8782');
+    expect(s.sameAs).toContain('https://www.instagram.com/lenise_adv/');
+    expect(s.geo['@type']).toBe('GeoCoordinates');
+    expect(s.geo.latitude).toBe(escritorio.geo!.lat);
+    expect(s.hasMap).toContain('google.com/maps');
+  });
+
+  it('liga a advogada por founder e employee', () => {
+    expect(s.founder.jobTitle).toBe('Advogada');
+    expect(s.employee.identifier).toBe('OAB/RS 96.533');
+  });
+});
+
+describe('schemaPessoa', () => {
+  it('traz cargo, OAB e formação', () => {
+    const p: any = schemaPessoa();
+    expect(p.jobTitle).toBe('Advogada');
+    expect(p.identifier).toBe(escritorio.oab);
+    expect(p.alumniOf.map((a: any) => a.name)).toEqual(['URI', 'IMED']);
+  });
+});
+
+describe('schemaTrilha', () => {
+  it('monta URLs absolutas', () => {
+    const t: any = schemaTrilha([
+      { nome: 'Início', caminho: '/' },
+      { nome: 'Áreas', caminho: '/areas' },
+    ]);
+    expect(t.itemListElement[1].item).toBe('https://www.lenisezanatoadvocacia.com.br/areas');
+    expect(t.itemListElement[0].item).toBe('https://www.lenisezanatoadvocacia.com.br/');
+  });
+});
+
+describe('schemaFaq', () => {
+  it('gera Question e Answer', () => {
+    const f: any = schemaFaq([{ pergunta: 'P?', resposta: 'R.' }]);
+    expect(f.mainEntity[0]['@type']).toBe('Question');
+    expect(f.mainEntity[0].acceptedAnswer.text).toBe('R.');
+  });
+});
+
+describe('schemaServico e schemaListaAreas', () => {
+  it('serviço aponta para o escritório e para a página da área', () => {
+    const s: any = schemaServico(escritorio.areas[0], 'Descrição.');
+    expect(s['@type']).toBe('Service');
+    expect(s.name).toBe('Direito Previdenciário');
+    expect(s.provider['@id']).toBe('https://www.lenisezanatoadvocacia.com.br/#escritorio');
+    expect(s.url).toBe('https://www.lenisezanatoadvocacia.com.br/areas/previdenciario');
+  });
+
+  it('lista as quatro áreas em ordem', () => {
+    const l: any = schemaListaAreas();
+    expect(l.itemListElement.map((i: any) => i.position)).toEqual([1, 2, 3, 4]);
+    expect(l.itemListElement[3].url).toBe('https://www.lenisezanatoadvocacia.com.br/areas/trabalhista');
+  });
+});
