@@ -85,7 +85,7 @@ O Search Console é a ferramenta gratuita do Google que mostra como o Google enx
 
 ## 7. Colocar o ID do Google Analytics (GA4)
 
-O ID do GA4 parece com `G-XXXXXXXXXX`. Sem ele, o site não mede visitas. Ele também é necessário para a publicação: sem o ID, o aviso de cookies e o botão "Preferências de cookies" do rodapé não aparecem no site, embora a política de privacidade fale deles.
+O ID do GA4 deste site é `G-XS91432XEF` (informado pelo Carlos em 03/12/2026). Sem ele, o site não mede visitas. Ele também é necessário para a publicação: sem o ID, o aviso de cookies e o botão "Preferências de cookies" do rodapé não aparecem no site, embora a política de privacidade fale deles.
 
 1. Na Netlify, abra **Site configuration**, depois **Environment variables**.
 2. Clique em **Add a variable** e crie uma variável chamada `PUBLIC_GA4_ID`, com o ID como valor.
