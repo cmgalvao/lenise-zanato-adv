@@ -1,4 +1,5 @@
 ---
+import Foto from '../Foto.astro';
 import { escritorio } from '../../data/escritorio';
 
 const { endereco: e } = escritorio;
@@ -7,8 +8,9 @@ const formacao = 'Mestra em Direito, Democracia e Sustentabilidade';
 ---
 
 <section class="sobre" id="sobre" data-secao="sobre">
-  {/* Lugar do retrato, já em 4:5: a Tarefa 10 troca pelo componente Foto. */}
-  <figure class="retrato"><span>Espaço para o retrato de Lenise Zanato (vertical, 4:5)</span></figure>
+  <figure class="retrato">
+    <Foto nome="retrato-lenise" alt="Xícara de chá sobre um livro aberto" proporcao="4/5" sizes="(min-width: 1001px) 40vw, 480px" />
+  </figure>
   <div class="texto">
     <h2 class="say l">Lenise Zanato, <em>advogada</em></h2>
     <p class="lead">
@@ -38,16 +40,8 @@ const formacao = 'Mestra em Direito, Democracia e Sustentabilidade';
   }
   .retrato {
     position: relative;
-    display: flex;
-    align-items: flex-end;
     width: 100%;
     max-width: 480px;
-    aspect-ratio: 4 / 5;
-    padding: 20px;
-    background: var(--warm-dust);
-    color: var(--soil-brown);
-    font-size: 14px;
-    line-height: 20px;
   }
   /* Cantos da moldura, como na demonstração */
   .retrato::before,

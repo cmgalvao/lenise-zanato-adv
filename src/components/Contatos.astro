@@ -1,16 +1,13 @@
 ---
 import Icone from './Icone.astro';
-import { escritorio } from '../data/escritorio';
+import { escritorio, linkComoChegar } from '../data/escritorio';
 
 interface Props {
   tema?: 'verde' | 'claro';
 }
 
 const { tema = 'verde' } = Astro.props;
-const { endereco: e, geo, perfilGoogle } = escritorio;
-const comoChegar =
-  perfilGoogle ??
-  (geo ? `https://www.google.com/maps/dir/?api=1&destination=${geo.lat},${geo.lng}` : 'https://www.google.com/maps');
+const { endereco: e } = escritorio;
 
 const itens = [
   { evento: 'clique_whatsapp', icone: 'whatsapp', href: escritorio.linkWhatsApp, titulo: escritorio.telefoneExibicao, rotulo: 'WhatsApp', externo: true },
@@ -20,7 +17,7 @@ const itens = [
   {
     evento: 'clique_como_chegar',
     icone: 'local',
-    href: comoChegar,
+    href: linkComoChegar,
     titulo: `${e.rua}, ${e.numero}, ${e.sala}`,
     rotulo: `${e.bairro}, ${e.cidade}/${e.uf}. Como chegar`,
     externo: true,

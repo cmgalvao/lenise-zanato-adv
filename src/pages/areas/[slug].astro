@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CabecaPagina from '../../components/CabecaPagina.astro';
-import EspacoFoto from '../../components/EspacoFoto.astro';
+import Foto from '../../components/Foto.astro';
 import Prosa from '../../components/Prosa.astro';
 import Icone from '../../components/Icone.astro';
 import { escritorio, type AreaResumo } from '../../data/escritorio';
@@ -17,6 +17,12 @@ const { area } = Astro.props as { area: AreaResumo };
 const entrada = (await getEntry('areas', area.slug))!;
 const { Content } = await render(entrada);
 const d = entrada.data;
+const altFotos: Record<string, string> = {
+  previdenciario: 'Pilha de papéis',
+  consumidor: 'Pilha de recibos',
+  familia: 'Luz do sol sobre a mesa de jantar',
+  trabalhista: 'Ferramentas sobre um painel',
+};
 const outras = escritorio.areas.filter((a) => a.slug !== area.slug);
 const trilha: Trilha[] = [
   { nome: 'Início', caminho: '/' },
@@ -38,7 +44,7 @@ const trilha: Trilha[] = [
 
   <section class="painel light">
     <div class="abertura">
-      <EspacoFoto proporcao="3 / 2" rotulo={`Espaço para a foto de ${area.titulo} (horizontal, 3:2)`} />
+      <Foto nome={`area-${area.slug}`} alt={altFotos[area.slug]} proporcao="3/2" />
       <Prosa><Content /></Prosa>
     </div>
 
@@ -222,7 +228,7 @@ const trilha: Trilha[] = [
       column-gap: var(--g);
       align-items: start;
     }
-    .abertura :global(.espaco) {
+    .abertura :global(.foto) {
       grid-column: 1 / 7;
     }
     .abertura :global(.prosa) {

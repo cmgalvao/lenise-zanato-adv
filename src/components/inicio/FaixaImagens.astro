@@ -1,11 +1,11 @@
 ---
+import Foto from '../Foto.astro';
 import Logo from '../Logo.astro';
 ---
 
-<div class="faixa" data-secao="faixa" aria-hidden="true">
-  {/* Lugar da foto, já em 3:2: a Tarefa 10 troca pelo componente Foto. */}
-  <div class="foto"><span>Espaço para foto do escritório ou de Lenise Zanato</span></div>
-  <div class="linhas">
+<div class="faixa" data-secao="faixa">
+  <div class="foto"><Foto nome="faixa-inicio" alt="Prateleira com livros" proporcao="3/2" sizes="(min-width: 641px) 50vw, 100vw" /></div>
+  <div class="linhas" aria-hidden="true">
     <svg preserveAspectRatio="xMidYMid slice" focusable="false">
       <defs>
         <pattern id="faixa-linhas" width="120" height="28" patternUnits="userSpaceOnUse">
@@ -15,7 +15,7 @@ import Logo from '../Logo.astro';
       <rect width="100%" height="100%" fill="url(#faixa-linhas)"></rect>
     </svg>
   </div>
-  <div class="marca"><Logo versao="principal" class="logo" /></div>
+  <div class="marca" aria-hidden="true"><Logo versao="principal" class="logo" /></div>
 </div>
 
 <style>
@@ -31,14 +31,6 @@ import Logo from '../Logo.astro';
   }
   .foto {
     grid-column: 1 / -1;
-    display: flex;
-    align-items: flex-end;
-    aspect-ratio: 3 / 2;
-    padding: 20px;
-    background: var(--warm-dust);
-    color: var(--soil-brown);
-    font-size: 14px;
-    line-height: 20px;
   }
   .linhas,
   .marca {

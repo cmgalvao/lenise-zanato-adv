@@ -206,7 +206,8 @@ test.describe('página inicial', () => {
       'https://wa.me/5555991888782',
     );
     for (const evento of ['clique_telefone', 'clique_instagram', 'clique_como_chegar']) {
-      await expect(page.locator(`[data-evento="${evento}"]`)).toHaveCount(1);
+      // "Como chegar" também aparece no bloco do mapa, na chamada final.
+      await expect(page.locator(`[data-evento="${evento}"]`)).toHaveCount(evento === 'clique_como_chegar' ? 2 : 1);
       await expect(page.locator(`#contatos-rodape [data-evento="${evento}"]`)).toHaveCount(1);
     }
     // O e-mail aparece no topo e na chamada, como no demo; na lista de Contatos, só no rodapé.

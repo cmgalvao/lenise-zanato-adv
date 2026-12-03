@@ -1,0 +1,52 @@
+---
+import { Picture } from 'astro:assets';
+import Icone from './Icone.astro';
+import mapa from '../assets/mapa/mapa.jpg';
+import { linkComoChegar } from '../data/escritorio';
+
+interface Props {
+  class?: string;
+}
+const { class: classe } = Astro.props;
+---
+
+<div class:list={['mapa', classe]}>
+  {/* A imagem repete o destino do botão para quem usa o ponteiro; o botão é a única entrada por teclado. */}
+  <a class="quadro" href={linkComoChegar} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <Picture
+      src={mapa}
+      alt=""
+      formats={['avif', 'webp']}
+      widths={[360, 560, 800, 1200, 1323]}
+      sizes="(min-width: 1001px) 40vw, 100vw"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <a class="botao" href={linkComoChegar} target="_blank" rel="noopener" data-evento="clique_como_chegar">
+    <Icone nome="local" tamanho={20} />Como chegar
+  </a>
+</div>
+
+<style>
+  .mapa {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .quadro {
+    display: block;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .quadro :global(picture),
+  .quadro :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .quadro :global(img) {
+    object-fit: cover;
+  }
+</style>

@@ -75,3 +75,10 @@ export const escritorio: Escritorio = {
     { slug: 'trabalhista', nome: 'Trabalhista', titulo: 'Direito Trabalhista', icone: 'maleta' },
   ],
 };
+
+/** Único endereço de "Como chegar" do site: o perfil do Google, ou a rota até as coordenadas. */
+export const linkComoChegar: string =
+  escritorio.perfilGoogle ??
+  (escritorio.geo
+    ? `https://www.google.com/maps/dir/?api=1&destination=${escritorio.geo.lat},${escritorio.geo.lng}`
+    : 'https://www.google.com/maps');

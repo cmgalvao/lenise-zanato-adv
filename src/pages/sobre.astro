@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CabecaPagina from '../components/CabecaPagina.astro';
-import EspacoFoto from '../components/EspacoFoto.astro';
+import Foto from '../components/Foto.astro';
 import Prosa from '../components/Prosa.astro';
 import Icone from '../components/Icone.astro';
 import { escritorio } from '../data/escritorio';
@@ -29,7 +29,7 @@ const trilha: Trilha[] = [
   <CabecaPagina trilha={trilha} titulo={d.titulo} subtitulo={d.subtitulo} />
 
   <section class="painel light">
-    <EspacoFoto class="retrato" proporcao="4 / 5" rotulo="Espaço para o retrato de Lenise Zanato (vertical, 4:5)" />
+    <Foto class="retrato" nome="retrato-lenise" alt="Xícara de chá sobre um livro aberto" proporcao="4/5" sizes="(min-width: 1001px) 40vw, 480px" />
     <div class="texto">
       <Prosa><Content /></Prosa>
       <dl>

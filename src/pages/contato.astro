@@ -2,9 +2,8 @@
 import Base from '../layouts/Base.astro';
 import CabecaPagina from '../components/CabecaPagina.astro';
 import Formulario from '../components/Formulario.astro';
-import EspacoFoto from '../components/EspacoFoto.astro';
+import Mapa from '../components/Mapa.astro';
 import Relogio from '../components/Relogio.astro';
-import Icone from '../components/Icone.astro';
 import { escritorio } from '../data/escritorio';
 import { schemaPaginaContato, type Trilha } from '../lib/schema';
 
@@ -12,10 +11,6 @@ const trilha: Trilha[] = [
   { nome: 'Início', caminho: '/' },
   { nome: 'Contato', caminho: '/contato' },
 ];
-const { geo } = escritorio;
-const comoChegar =
-  escritorio.perfilGoogle ??
-  (geo ? `https://www.google.com/maps/dir/?api=1&destination=${geo.lat},${geo.lng}` : 'https://www.google.com/maps');
 const descricao =
   'Escreva para a Lenise Zanato Advocacia ou agende uma consulta em Frederico Westphalen/RS, presencial ou online. Veja o horário de atendimento e como chegar.';
 ---
@@ -39,10 +34,7 @@ const descricao =
 
     <aside class="lateral" aria-label="Horário e localização">
       <div class="relogio-bloco"><Relogio tema="verde" /></div>
-      <EspacoFoto class="mapa" proporcao="16 / 9" rotulo="Espaço para o mapa do escritório (16:9)" />
-      <a class="botao" href={comoChegar} target="_blank" rel="noopener" data-evento="clique_como_chegar">
-        <Icone nome="local" tamanho={20} />Como chegar
-      </a>
+      <Mapa />
       <p class="prazo">{escritorio.prazoResposta}</p>
     </aside>
   </div>

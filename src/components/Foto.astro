@@ -1,0 +1,54 @@
+---
+import { Picture } from 'astro:assets';
+
+/** Foto do site, já na proporção de uso. Nenhuma imagem é eager: o maior elemento da tela é texto. */
+interface Props {
+  nome: string;
+  alt: string;
+  proporcao: '4/3' | '4/5' | '3/2';
+  prioridade?: boolean;
+  sizes?: string;
+  class?: string;
+}
+
+const imagens = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true });
+const porNome = Object.fromEntries(
+  Object.entries(imagens).map(([caminho, m]) => [caminho.split('/').pop()!.replace(/\.jpg$/, ''), m.default]),
+);
+
+const { nome, alt, proporcao, prioridade = false, sizes = '(min-width: 1001px) 50vw, 100vw', class: classe } = Astro.props;
+const imagem = porNome[nome];
+if (!imagem) {
+  throw new Error(`Foto desconhecida: "${nome}". Disponíveis: ${Object.keys(porNome).join(', ')}.`);
+}
+---
+
+<div class:list={['foto', classe]} style={`aspect-ratio: ${proporcao.replace('/', ' / ')}`}>
+  <Picture
+    src={imagem}
+    alt={alt}
+    formats={['avif', 'webp']}
+    widths={[360, 560, 800, 1200, 1600]}
+    sizes={sizes}
+    loading={prioridade ? 'eager' : 'lazy'}
+    fetchpriority={prioridade ? 'high' : undefined}
+    decoding="async"
+  />
+</div>
+
+<style>
+  .foto {
+    width: 100%;
+    overflow: hidden;
+    background: var(--warm-dust);
+  }
+  .foto :global(picture),
+  .foto :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .foto :global(img) {
+    object-fit: cover;
+  }
+</style>
