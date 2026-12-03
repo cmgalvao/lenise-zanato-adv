@@ -138,3 +138,13 @@ export function schemaPaginaContato(): object {
     mainEntity: { '@id': ID_ESCRITORIO },
   };
 }
+
+export function schemaWebSite(): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: escritorio.nome,
+    url: `${SITE}/`,
+    inLanguage: 'pt-BR',
+  };
+}

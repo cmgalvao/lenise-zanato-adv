@@ -6,6 +6,7 @@ import {
   schemaPaginaContato,
   schemaPessoa,
   schemaServico,
+  schemaWebSite,
   schemaTrilha,
 } from '../../src/lib/schema';
 import { escritorio } from '../../src/data/escritorio';
@@ -96,5 +97,17 @@ describe('schemaPaginaContato', () => {
     expect(s['@type']).toBe('ContactPage');
     expect(s.url).toBe('https://www.lenisezanatoadvocacia.com.br/contato');
     expect(s.mainEntity).toEqual({ '@id': 'https://www.lenisezanatoadvocacia.com.br/#escritorio' });
+  });
+});
+
+describe('schemaWebSite', () => {
+  const s: any = schemaWebSite();
+
+  it('descreve o site com nome, endereço da raiz e idioma', () => {
+    expect(s['@context']).toBe('https://schema.org');
+    expect(s['@type']).toBe('WebSite');
+    expect(s.name).toBe('Lenise Zanato Advocacia');
+    expect(s.url).toBe('https://www.lenisezanatoadvocacia.com.br/');
+    expect(s.inLanguage).toBe('pt-BR');
   });
 });

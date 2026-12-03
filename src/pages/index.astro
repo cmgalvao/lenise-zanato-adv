@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import { schemaFaq } from '../lib/schema';
+import { schemaFaq, schemaWebSite } from '../lib/schema';
 import Base from '../layouts/Base.astro';
 import Topo from '../components/inicio/Topo.astro';
 import Abertura from '../components/inicio/Abertura.astro';
@@ -22,7 +22,7 @@ const faq = (await getEntry('duvidas', 'inicio'))!.data.itens;
   descricao={descricao}
   caminho="/"
   paginaInicial
-  schemas={[schemaFaq(faq)]}
+  schemas={[schemaFaq(faq), schemaWebSite()]}
 >
   <Topo />
   <Abertura />
