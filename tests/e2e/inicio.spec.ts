@@ -12,6 +12,28 @@ async function semRolagemLateral(page: Page) {
   expect(largura).toBeLessThanOrEqual(janela);
 }
 
+const MAILTO = 'mailto:lenisezanatoadvocacia@gmail.com';
+
+/** Os itens visíveis da linha de cima do topo cabem nela, sem se sobrepor. */
+async function linhaDeCimaCabe(page: Page) {
+  const problemas = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const linha = document.querySelector<HTMLElement>('[data-secao="topo"] .linha')!;
+    const caixa = linha.getBoundingClientRect();
+    const itens = [...linha.children]
+      .filter((el) => getComputedStyle(el).display !== 'none')
+      .map((el) => ({ nome: el.className || el.tagName, r: el.getBoundingClientRect() }));
+    const erros: string[] = [];
+    itens.forEach(({ nome, r }, i) => {
+      if (r.left < caixa.left - 0.5 || r.right > caixa.right + 0.5) erros.push(`${nome} sai da linha`);
+      const anterior = itens[i - 1];
+      if (anterior && r.left < anterior.r.right - 0.5) erros.push(`${nome} cobre ${anterior.nome}`);
+    });
+    return erros;
+  });
+  expect(problemas).toEqual([]);
+}
+
 test.describe('página inicial', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
@@ -31,6 +53,28 @@ test.describe('página inicial', () => {
     await expect(topo.getByText('Advocacia em Frederico Westphalen/RS', { exact: true })).toBeVisible();
     await expect(topo.getByText('OAB/RS 96.533', { exact: true })).toBeVisible();
     await expect(topo.locator('.mast')).toHaveText('Lenise Zanato');
+  });
+
+  test('o topo mostra o e-mail à direita, como no demo, e o esconde até 640 px', async ({ page }, info) => {
+    const email = page.locator(`[data-secao="topo"] a[href="${MAILTO}"]`);
+    await expect(email).toHaveCount(1);
+    await expect(email).toHaveText('lenisezanatoadvocacia@gmail.com');
+    await expect(email).toHaveAttribute('data-evento', 'clique_email');
+    if (info.project.name !== 'desktop') {
+      await expect(email).toBeHidden();
+      return;
+    }
+    await expect(email).toBeVisible();
+    await expect(email).toHaveCSS('font-style', 'italic');
+    await linhaDeCimaCabe(page);
+    // Entre 641 e 1000 px o e-mail fica ao lado do botão Menu; em 640 px some.
+    for (const largura of [641, 800, 1000, 1001]) {
+      await page.setViewportSize({ width: largura, height: 800 });
+      await expect(email).toBeVisible();
+      await linhaDeCimaCabe(page);
+    }
+    await page.setViewportSize({ width: 640, height: 800 });
+    await expect(email).toBeHidden();
   });
 
   test('o nome gigante ocupa a largura do topo sem passar dela', async ({ page }) => {
@@ -162,14 +206,21 @@ test.describe('página inicial', () => {
       'href',
       '/contato#formulario',
     );
+    const email = contato.getByRole('link', { name: 'Prefiro enviar um e-mail', exact: true });
+    await expect(email).toBeVisible();
+    await expect(email).toHaveAttribute('href', MAILTO);
+    await expect(email).toHaveAttribute('data-evento', 'clique_email');
     await expect(contato.locator('[data-evento="clique_whatsapp"]')).toHaveAttribute(
       'href',
       'https://wa.me/5555991888782',
     );
-    for (const evento of ['clique_telefone', 'clique_email', 'clique_instagram', 'clique_como_chegar']) {
+    for (const evento of ['clique_telefone', 'clique_instagram', 'clique_como_chegar']) {
       await expect(page.locator(`[data-evento="${evento}"]`)).toHaveCount(1);
       await expect(page.locator(`#contatos-rodape [data-evento="${evento}"]`)).toHaveCount(1);
     }
+    // O e-mail aparece no topo e na chamada, como no demo; na lista de Contatos, só no rodapé.
+    await expect(page.locator('[data-evento="clique_email"]')).toHaveCount(3);
+    await expect(page.locator('#contatos-rodape [data-evento="clique_email"]')).toHaveCount(1);
   });
 
   test('áreas de toque de 44 px', async ({ page }) => {

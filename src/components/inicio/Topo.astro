@@ -20,6 +20,7 @@ const atalhos = [
     <nav aria-label="Atalhos da página">
       {atalhos.map((a) => <a href={a.href}>{a.rotulo}</a>)}
     </nav>
+    <a class="email" href={`mailto:${escritorio.email}`} data-evento="clique_email">{escritorio.email}</a>
     <button class="menu" type="button" data-abre-menu aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
       Menu
     </button>
@@ -61,9 +62,22 @@ const atalhos = [
     min-height: 44px;
     text-decoration: none;
   }
-  nav a:hover {
+  nav a:hover,
+  .email:hover {
     text-decoration: underline;
     text-underline-offset: 5px;
+  }
+  /* E-mail no fim da linha, como no demo: some em 640 px ou menos. */
+  .email {
+    display: none;
+    flex: none;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
   }
   .menu {
     display: inline-flex;
@@ -129,6 +143,11 @@ const atalhos = [
   }
 
   @media (min-width: 641px) {
+    /* Até 1000 px o e-mail fica à direita, ao lado do botão Menu. */
+    .email {
+      display: inline-flex;
+      margin-left: auto;
+    }
     .under {
       gap: 20px;
     }
@@ -137,14 +156,16 @@ const atalhos = [
     }
   }
   @media (min-width: 1001px) {
+    /* Como no demo: cidade, atalhos e e-mail, de ponta a ponta. */
     .linha {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
       padding: 2px 0;
     }
     nav {
       display: flex;
       gap: 28px;
+    }
+    .email {
+      margin-left: 0;
     }
     .menu {
       display: none;

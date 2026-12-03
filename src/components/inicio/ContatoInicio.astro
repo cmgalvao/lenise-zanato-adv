@@ -12,6 +12,7 @@ import { textoAtendimento } from '../../lib/horario';
   </h2>
   <div class="acoes">
     <a class="botao" href={hrefAgendar}><Icone nome="agenda" tamanho={20} />Agendar consulta</a>
+    <a class="txtlink" href={`mailto:${escritorio.email}`} data-evento="clique_email">Prefiro enviar um e-mail</a>
     <a class="txtlink" href={escritorio.linkWhatsApp} target="_blank" rel="noopener" data-evento="clique_whatsapp">Prefiro falar pelo WhatsApp</a>
   </div>
   {/* Lugar do relógio: a Tarefa 8 troca pelo componente Relogio. */}
