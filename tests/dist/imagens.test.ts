@@ -41,11 +41,11 @@ test('toda img tem width e height', () => {
   expect(ruins.map(descreve)).toEqual([]);
 });
 
-// Só a foto de abertura das páginas de área e da página Sobre é eager (e tem fetchpriority): é o maior
-// elemento da primeira tela do celular. Nas demais páginas o maior elemento é texto.
-const COM_PRIORIDADE = ['/areas/previdenciario.html', '/areas/consumidor.html', '/areas/familia.html', '/areas/trabalhista.html', '/sobre.html'];
+// Só a foto de abertura da página inicial, das páginas de área e da página Sobre é eager (e tem fetchpriority):
+// é o maior elemento da primeira tela do celular. Nas demais páginas o maior elemento é texto.
+const COM_PRIORIDADE = ['/index.html', '/areas/previdenciario.html', '/areas/consumidor.html', '/areas/familia.html', '/areas/trabalhista.html', '/sobre.html'];
 
-test('só a foto de abertura das áreas e do Sobre é eager; as outras são lazy', () => {
+test('só a foto de abertura do início, das áreas e do Sobre é eager; as outras são lazy', () => {
   const eager = imagens.filter((i) => i.img.getAttribute('loading') !== 'lazy');
   expect(eager.map((i) => i.arquivo).sort()).toEqual([...COM_PRIORIDADE].sort());
   for (const i of eager) expect(i.img.getAttribute('fetchpriority'), descreve(i)).toBe('high');

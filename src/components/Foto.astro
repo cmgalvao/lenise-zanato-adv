@@ -8,7 +8,8 @@ import { Picture } from 'astro:assets';
 interface Props {
   nome: string;
   alt: string;
-  proporcao: '4/3' | '4/5' | '3/2';
+  proporcao: '1/1' | '4/3' | '4/5' | '3/2';
+  posicao?: string;
   prioridade?: boolean;
   sizes?: string;
   class?: string;
@@ -19,14 +20,14 @@ const porNome = Object.fromEntries(
   Object.entries(imagens).map(([caminho, m]) => [caminho.split('/').pop()!.replace(/\.jpg$/, ''), m.default]),
 );
 
-const { nome, alt, proporcao, prioridade = false, sizes = '(min-width: 1001px) 50vw, 100vw', class: classe } = Astro.props;
+const { nome, alt, proporcao, prioridade = false, posicao, sizes = '(min-width: 1001px) 50vw, 100vw', class: classe } = Astro.props;
 const imagem = porNome[nome];
 if (!imagem) {
   throw new Error(`Foto desconhecida: "${nome}". Disponíveis: ${Object.keys(porNome).join(', ')}.`);
 }
 ---
 
-<div class:list={['foto', classe]} style={`aspect-ratio: ${proporcao.replace('/', ' / ')}`}>
+<div class:list={['foto', classe]} style={`aspect-ratio: ${proporcao.replace('/', ' / ')}${posicao ? `; --posicao: ${posicao}` : ''}`}>
   <Picture
     src={imagem}
     alt={alt}
@@ -53,5 +54,6 @@ if (!imagem) {
   }
   .foto :global(img) {
     object-fit: cover;
+    object-position: var(--posicao, 50% 50%);
   }
 </style>

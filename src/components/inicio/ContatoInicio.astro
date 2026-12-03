@@ -18,12 +18,7 @@ import Relogio from '../Relogio.astro';
   </div>
   <div class="relogio-bloco"><Relogio tema="verde" /></div>
   <div class="mapa-bloco"><Mapa /></div>
-  <p class="mast2" aria-hidden="true" data-nome-gigante>Lenise Zanato</p>
 </section>
-
-<script>
-  import '../../scripts/nome-gigante.ts';
-</script>
 
 <style>
   .contato {
@@ -51,21 +46,6 @@ import Relogio from '../Relogio.astro';
   .mapa-bloco {
     margin-top: 40px;
   }
-  /* O nome gigante em Warm Dust fecha a página, como na demonstração. É só desenho. */
-  .mast2 {
-    display: inline-block;
-    margin: 80px 0 0 -0.05em;
-    color: var(--warm-dust);
-    font-family: var(--font-brand);
-    font-weight: 500;
-    /* "Lenise Zanato" mede 5,68 vezes o tamanho da fonte: 17,4% da largura do bloco deixa uma folga pequena. */
-    font-size: calc((100vw - 2 * var(--pad)) * 0.169);
-    font-size: 17.4cqw;
-    line-height: 0.86;
-    letter-spacing: -0.05em;
-    white-space: nowrap;
-    user-select: none;
-  }
 
   @media (min-width: 641px) {
     .contato {
@@ -74,9 +54,6 @@ import Relogio from '../Relogio.astro';
     .acoes {
       gap: 20px 40px;
       margin-top: 56px;
-    }
-    .mast2 {
-      margin-top: 120px;
     }
   }
   @media (min-width: 1001px) {
@@ -98,10 +75,6 @@ import Relogio from '../Relogio.astro';
     }
     .mapa-bloco {
       grid-column: 9 / 13;
-    }
-    .mast2 {
-      grid-column: 1 / 13;
-      justify-self: start;
     }
   }
 </style>
