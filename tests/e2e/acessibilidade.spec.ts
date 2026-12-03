@@ -15,9 +15,10 @@ const ROTAS = [
   '/pagina-inexistente', // o preview serve dist/404.html
 ];
 
-// Exceção conhecida, a decidir com a cliente: texto branco de 19 px e peso 600 sobre o laranja #ff5614
-// (3,18:1). O axe só considera "grande" o texto a partir de 18,66 px com peso 700. A cor e o peso são
-// parte do visual aprovado e não foram mexidos; está listada em docs/boas-praticas.md (item 27).
+// Exceção registrada por decisão da cliente (3/12/2026): texto branco de 19 px e peso 600 sobre o laranja
+// #ff5614 (3,18:1) fica como está. O axe só considera "grande" o texto a partir de 18,66 px com peso 700.
+// A cliente viu as alternativas (peso 700; laranja mais escuro #D4400A) e manteve o visual aprovado.
+// Está registrada em docs/boas-praticas.md (item 27) e em docs/lighthouse.md.
 const LARANJA_COM_BRANCO = /foreground color: #ffffff, background color: #ff5614/;
 
 async function violacoesGraves(page: Page) {
