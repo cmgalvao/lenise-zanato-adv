@@ -1,4 +1,6 @@
 ---
+import { getEntry } from 'astro:content';
+import { schemaFaq } from '../lib/schema';
 import Base from '../layouts/Base.astro';
 import Topo from '../components/inicio/Topo.astro';
 import Abertura from '../components/inicio/Abertura.astro';
@@ -12,6 +14,7 @@ import ContatoInicio from '../components/inicio/ContatoInicio.astro';
 
 const descricao =
   'Lenise Zanato Advocacia em Frederico Westphalen/RS: Direito Previdenciário, do Consumidor, de Família e Trabalhista, com atendimento presencial e online.';
+const faq = (await getEntry('duvidas', 'inicio'))!.data.itens;
 ---
 
 <Base
@@ -19,6 +22,7 @@ const descricao =
   descricao={descricao}
   caminho="/"
   paginaInicial
+  schemas={[schemaFaq(faq)]}
 >
   <Topo />
   <Abertura />

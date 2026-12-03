@@ -1,28 +1,10 @@
 ---
 import Icone from '../Icone.astro';
 import { escritorio } from '../../data/escritorio';
+import { getCollection } from 'astro:content';
 
-// Provisório: textos curtos da demonstração. A Tarefa 7 troca pela coleção `areas`.
-const textos: Record<string, { rotulo: string; resumo: string }> = {
-  previdenciario: {
-    rotulo: 'INSS e processos',
-    resumo:
-      'Aposentadorias, auxílio por incapacidade, BPC/LOAS, pensão por morte e revisão de benefícios, do pedido no INSS ao processo na Justiça.',
-  },
-  consumidor: {
-    rotulo: 'Consultoria e processos',
-    resumo: 'Cobranças indevidas, produtos com defeito, problemas com serviços, bancos e planos de saúde.',
-  },
-  familia: {
-    rotulo: 'Consultoria e processos',
-    resumo:
-      'Divórcio, guarda, convivência, pensão alimentícia e partilha de bens. Situações delicadas, tratadas com cuidado e discrição.',
-  },
-  trabalhista: {
-    rotulo: 'Consultoria e processos',
-    resumo: 'Orientação a empregados e empregadores, acordos, rescisões e reclamações trabalhistas.',
-  },
-};
+const registros = await getCollection('areas');
+const textos = Object.fromEntries(registros.map((r) => [r.id, r.data]));
 ---
 
 <section class="areas light" id="areas" data-secao="areas">
