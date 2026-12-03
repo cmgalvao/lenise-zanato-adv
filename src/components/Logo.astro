@@ -1,0 +1,30 @@
+---
+import { svgComAtributos } from '../lib/svg';
+import principal from '../assets/logos/Lenise_Zanato_Principal.svg?raw';
+import negativo from '../assets/logos/Lenise_Zanato_Negativo_Oliva.svg?raw';
+import creme from '../assets/logos/Lenise_Zanato_Creme.svg?raw';
+import linhaPrincipal from '../assets/logos/Lenise_Zanato_Linha_Principal.svg?raw';
+import linhaNegativo from '../assets/logos/Lenise_Zanato_Linha_Negativo_Oliva.svg?raw';
+import linhaCreme from '../assets/logos/Lenise_Zanato_Linha_Creme.svg?raw';
+
+interface Props {
+  versao: 'principal' | 'negativo' | 'creme';
+  linha?: boolean;
+  class?: string;
+}
+
+const { versao, linha = false, class: classe } = Astro.props;
+const arquivos = {
+  principal: { padrao: principal, linha: linhaPrincipal },
+  negativo: { padrao: negativo, linha: linhaNegativo },
+  creme: { padrao: creme, linha: linhaCreme },
+};
+const bruto = arquivos[versao][linha ? 'linha' : 'padrao'];
+
+const svg = svgComAtributos(bruto, {
+  class: classe,
+  role: 'img',
+  'aria-label': 'Lenise Zanato Advocacia',
+});
+---
+<Fragment set:html={svg} />

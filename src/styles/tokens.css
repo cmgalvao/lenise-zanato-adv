@@ -1,0 +1,42 @@
+:root {
+  /* Paleta oficial. O branco serve só para o texto sobre o laranja. */
+  --verde-oliva: #33421f;
+  --dry-grass: #aaa77a;
+  --warm-dust: #d8c6a5;
+  --cream-field: #f5ecd8;
+  --soil-brown: #4a3428;
+  --laranja-vivo: #ff5614;
+  --marfim: #f5f0e7;
+  --branco: #ffffff;
+
+  /* Contexto padrão: 60% Verde Oliva no fundo, texto em Cream Field. */
+  --surface: var(--verde-oliva);
+  --ink: var(--cream-field);
+  --accent: var(--laranja-vivo);
+  --rule: rgba(245, 236, 216, 0.28);
+  --deep: var(--soil-brown);
+  --line: var(--cream-field);
+
+  /* Espaços (base de 8px) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-5: 40px;
+  --space-8: 64px;
+  --space-12: 96px;
+  --g: 24px;
+  --pad: 24px;
+
+  /* Famílias de fonte, com reservas de métrica ajustada */
+  --font-serif: Gelasio, 'Gelasio Reserva', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Open Sans', 'Open Sans Reserva', 'Segoe UI', system-ui, sans-serif;
+  --font-brand: Vazirmatn, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Fira Code', Consolas, monospace;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --pad: 18px;
+    --g: 16px;
+  }
+}

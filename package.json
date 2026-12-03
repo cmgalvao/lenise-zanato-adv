@@ -15,6 +15,10 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource/fira-code": "^5.3.0",
+    "@fontsource/gelasio": "^5.3.0",
+    "@fontsource/open-sans": "^5.3.0",
+    "@fontsource/vazirmatn": "^5.3.0",
     "astro": "^7.4.14"
   },
   "devDependencies": {

@@ -1,0 +1,32 @@
+/* Só os arquivos latin, com font-display: swap (definido pelo Fontsource). */
+@import '@fontsource/gelasio/latin-400.css';
+@import '@fontsource/gelasio/latin-400-italic.css';
+@import '@fontsource/gelasio/latin-600.css';
+@import '@fontsource/open-sans/latin-400.css';
+@import '@fontsource/open-sans/latin-600.css';
+
+/*
+ * Fontes de reserva com métricas ajustadas, para o texto não pular na troca.
+ * Valores calculados com @capsizecss/unpack a partir dos arquivos latin do
+ * Fontsource e de georgia.ttf e arial.ttf do Windows:
+ *   size-adjust = (xWidthAvg / unitsPerEm) da web font ÷ o da reserva
+ *   ascent/descent-override = métrica da web font ÷ unitsPerEm ÷ size-adjust
+ * O Gelasio tem largura média igual à do Georgia (913/2048), então size-adjust 100%.
+ */
+@font-face {
+  font-family: 'Gelasio Reserva';
+  src: local('Georgia');
+  size-adjust: 100%;
+  ascent-override: 92.77%;
+  descent-override: 34.18%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Open Sans Reserva';
+  src: local('Arial');
+  size-adjust: 105.15%;
+  ascent-override: 101.65%;
+  descent-override: 27.86%;
+  line-gap-override: 0%;
+}
