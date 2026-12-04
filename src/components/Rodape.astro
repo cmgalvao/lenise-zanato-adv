@@ -26,7 +26,7 @@ const temCookies = Boolean(import.meta.env.PUBLIC_GA4_ID);
         </ul>
       </nav>
     </noscript>
-    <div id="contatos-rodape">
+    <div id="contatos-rodape" role="group" aria-label="Contatos">
       <h2 class="kick">Contatos</h2>
       <Contatos tema="verde" />
     </div>
@@ -48,13 +48,13 @@ const temCookies = Boolean(import.meta.env.PUBLIC_GA4_ID);
   .rodape {
     background: var(--surface);
     color: var(--ink);
-    padding: var(--space-8) var(--pad) var(--space-3);
+    padding: var(--space-5) var(--pad) var(--space-3);
     border-top: 1px solid var(--rule);
   }
   .miolo {
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
+    gap: var(--space-3);
     max-width: 1200px;
     margin: 0 auto;
   }
@@ -112,15 +112,28 @@ const temCookies = Boolean(import.meta.env.PUBLIC_GA4_ID);
     outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
+  /* Computador: sem o logo (já está na barra de cima) e sem o título; os contatos ficam lado a lado. */
   @media (min-width: 769px) {
-    .miolo {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: var(--space-8);
-      align-items: start;
+    .rodape {
+      padding: var(--space-5) var(--pad) var(--space-3);
     }
-    .legal {
-      grid-column: 1 / -1;
+    .miolo {
+      gap: var(--space-3);
+    }
+    .rodape :global(.logo),
+    .kick {
+      display: none;
+    }
+    #contatos-rodape :global(.contatos) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+    #contatos-rodape :global(.contatos a) {
+      gap: 10px;
+      font-size: 14px;
+      line-height: 20px;
     }
   }
 </style>
