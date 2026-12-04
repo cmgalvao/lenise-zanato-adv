@@ -87,6 +87,7 @@ O Carlos escolheu o Astro.
 | Espaço | Arquivo no site | Foto |
 |---|---|---|
 | Faixa da página inicial | `faixa-inicio.jpg` | Prateleira com livros, Marcel Andrade, unsplash.com/photos/bQvmhoaryT4 |
+| Faixa da página inicial, quadrado do meio | `faixa-escrivaninha.jpg` | Escrivaninha com diário e lupa, Noha Badawi, unsplash.com/photos/R2TRrQQxzzw |
 | Retrato da Lenise (4:5) | `retrato-lenise.jpg` | Xícara sobre o livro, Lauren Gray, unsplash.com/photos/RnRLoMSe9i0 |
 | (removida) Foto de abertura da página inicial | `lenise-abertura.jpg` | Substituída pela animação das áreas (`AnimacaoAreas.astro`). A foto provisória de banco de imagens saiu do projeto |
 | Previdenciário | `area-previdenciario.jpg` | Pilha de papéis, Sharon McCutcheon, unsplash.com/photos/tn57JI3CewI |

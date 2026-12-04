@@ -5,16 +5,7 @@ import Logo from '../Logo.astro';
 
 <div class="faixa" data-secao="faixa">
   <div class="foto"><Foto nome="faixa-inicio" alt="Prateleira com livros" proporcao="3/2" sizes="(min-width: 641px) 50vw, 100vw" /></div>
-  <div class="linhas" aria-hidden="true">
-    <svg preserveAspectRatio="xMidYMid slice" focusable="false">
-      <defs>
-        <pattern id="faixa-linhas" width="120" height="28" patternUnits="userSpaceOnUse">
-          <path d="M0 14h120"></path>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#faixa-linhas)"></rect>
-    </svg>
-  </div>
+  <div class="mesa"><Foto nome="faixa-escrivaninha" alt="Escrivaninha de madeira com caderno aberto, caneta, vela e lupa" proporcao="3/2" posicao="50% 60%" sizes="(min-width: 641px) 25vw, 50vw" /></div>
   <div class="marca" aria-hidden="true"><Logo versao="principal" class="logo" /></div>
 </div>
 
@@ -32,23 +23,15 @@ import Logo from '../Logo.astro';
   .foto {
     grid-column: 1 / -1;
   }
-  .linhas,
+  .mesa,
   .marca {
     aspect-ratio: 1;
   }
-  .linhas {
-    background: var(--cream-field);
-  }
-  .linhas svg {
+  .mesa :global(.foto) {
     position: absolute;
     inset: 0;
-    width: 100%;
     height: 100%;
-  }
-  .linhas path {
-    fill: none;
-    stroke: var(--verde-floresta);
-    stroke-width: 1.5;
+    aspect-ratio: auto !important;
   }
   .marca {
     display: flex;
@@ -69,7 +52,7 @@ import Logo from '../Logo.astro';
     .foto {
       grid-column: auto;
     }
-    .linhas,
+    .mesa,
     .marca {
       aspect-ratio: auto;
     }
