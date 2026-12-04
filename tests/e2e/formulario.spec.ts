@@ -49,13 +49,6 @@ test.describe('formulário de contato', () => {
     expect(await page.locator('#aceite').evaluate((e) => e.matches(':checked'))).toBe(true);
   });
 
-  test('a barra de agendar some quando o formulário está na tela', async ({ page }, info) => {
-    test.skip(info.project.name !== 'celular', 'só no celular');
-    await page.goto('/contato');
-    await page.locator('#formulario').scrollIntoViewIfNeeded();
-    await expect(page.locator('[data-barra-agendar]')).toHaveAttribute('data-escondida', '');
-  });
-
   test.describe('sem JavaScript', () => {
     test.use({ javaScriptEnabled: false });
     test('o form continua com method post e campos obrigatórios', async ({ page }) => {

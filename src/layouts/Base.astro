@@ -5,7 +5,6 @@ import Seo from '../components/Seo.astro';
 import BarraTopo from '../components/BarraTopo.astro';
 import MenuCelular from '../components/MenuCelular.astro';
 import Rodape from '../components/Rodape.astro';
-import BarraAgendar from '../components/BarraAgendar.astro';
 import BannerCookies from '../components/BannerCookies.astro';
 import { schemaEscritorio, type Trilha, schemaTrilha } from '../lib/schema';
 
@@ -49,7 +48,6 @@ const jsonLd = blocos.map((b) => JSON.stringify(b).replace(/</g, '\\u003c'));
       <slot />
     </main>
     <Rodape />
-    <BarraAgendar />
     <BannerCookies />
     <script>
       import '../scripts/navegacao.ts';

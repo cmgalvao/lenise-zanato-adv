@@ -67,23 +67,3 @@ if (topo && gigante) {
     if (entrada) topo.toggleAttribute('data-visivel', !entrada.isIntersecting);
   }).observe(gigante);
 }
-
-// A barra de agendar some enquanto a lista de Contatos ou o formulário estão na tela.
-const barra = document.querySelector<HTMLElement>('[data-barra-agendar]');
-if (barra) {
-  const visiveis = new Set<Element>();
-  const observador = new IntersectionObserver((entradas) => {
-    for (const e of entradas) {
-      if (e.isIntersecting) visiveis.add(e.target);
-      else visiveis.delete(e.target);
-    }
-    barra.toggleAttribute('data-escondida', visiveis.size > 0);
-  });
-  document.querySelectorAll('[data-esconde-barra]').forEach((el) => observador.observe(el));
-
-  // O corpo da página reserva exatamente a altura da barra (zero quando ela não é exibida).
-  new ResizeObserver(([entrada]) => {
-    if (!entrada) return;
-    document.documentElement.style.setProperty('--altura-barra', `${entrada.target.getBoundingClientRect().height}px`);
-  }).observe(barra);
-}

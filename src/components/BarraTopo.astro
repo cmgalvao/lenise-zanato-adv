@@ -1,5 +1,7 @@
 ---
 import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+import { escritorio } from '../data/escritorio';
 import { itensBarra, hrefAgendar } from '../data/menu';
 
 interface Props {
@@ -22,6 +24,9 @@ const { caminho } = Astro.props;
       }
       <a class="cta" href={hrefAgendar}>Agendar consulta</a>
     </nav>
+    <a class="zap" href={escritorio.linkWhatsApp} target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp" data-evento="clique_whatsapp">
+      <Icone nome="whatsapp" tamanho={24} />
+    </a>
     <button class="menu" type="button" data-abre-menu aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
       Menu
     </button>
@@ -110,6 +115,21 @@ const { caminho } = Astro.props;
   .menu-sem-js {
     display: none !important;
   }
+  /* WhatsApp no celular, ao lado do Menu; no desktop o botão Agendar consulta ocupa esse lugar. */
+  .zap {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+  .zap + .menu {
+    margin-left: 0;
+  }
 
   @media (max-width: 1000px) {
     nav .link {
@@ -125,6 +145,9 @@ const { caminho } = Astro.props;
     }
     .id :global(.logo) {
       width: 132px;
+    }
+    .zap {
+      display: inline-flex;
     }
   }
   /* Sem JavaScript o botão não abre nada: o link leva à lista de páginas do rodapé. */

@@ -49,18 +49,26 @@ test.describe('navegação', () => {
     await expect(page.locator('dialog#menu')).toBeHidden();
   });
 
-  test('barra de agendar: visível no topo e escondida junto aos Contatos (celular)', async ({ page }, info) => {
+  test('celular: não há barra fixa embaixo e o WhatsApp fica na barra de cima, entre o logo e o Menu', async ({ page }, info) => {
     test.skip(info.project.name !== 'celular', 'só no celular');
-    const barra = page.locator('[data-barra-agendar]');
-    await expect(barra).toBeVisible();
-    await page.locator('#contatos-rodape').scrollIntoViewIfNeeded();
-    await expect(barra).toBeHidden();
+    await expect(page.locator('[data-barra-agendar]')).toHaveCount(0);
+    await page.goto('/sobre');
+    const zap = page.locator('[data-barra-topo]').getByRole('link', { name: 'Falar pelo WhatsApp' });
+    await expect(zap).toBeVisible();
+    await expect(zap).toHaveAttribute('href', 'https://wa.me/5555991888782');
+    const caixa = (await zap.boundingBox())!;
+    const logo = (await page.locator('[data-barra-topo] .id').boundingBox())!;
+    const menu = (await page.locator('[data-barra-topo] button[data-abre-menu]').boundingBox())!;
+    expect(caixa.x).toBeGreaterThan(logo.x + logo.width);
+    expect(caixa.x + caixa.width).toBeLessThanOrEqual(menu.x);
+    expect(caixa.width).toBeGreaterThanOrEqual(44);
   });
 
-  test('barra de agendar: oculta no desktop', async ({ page }, info) => {
+  test('desktop: sem barra fixa e sem o botão de WhatsApp na barra de cima', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'só no desktop');
-    await expect(page.locator('[data-barra-agendar]')).toBeHidden();
+    await expect(page.locator('[data-barra-agendar]')).toHaveCount(0);
     await mostrarBarraTopo(page);
+    await expect(page.locator('[data-barra-topo]').getByRole('link', { name: 'Falar pelo WhatsApp' })).toBeHidden();
     await expect(page.locator('[data-barra-topo]').getByRole('link', { name: 'Agendar consulta' })).toHaveAttribute(
       'href',
       '/contato#formulario',
