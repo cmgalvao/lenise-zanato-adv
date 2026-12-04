@@ -1,0 +1,158 @@
+---
+import { escritorio } from '../../data/escritorio';
+
+// Os quatro ícones do site, desenhados em sequência por um fio dourado, na ordem oficial das áreas.
+const arquivos = import.meta.glob<string>('../../assets/icones/*.svg', { query: '?raw', import: 'default', eager: true });
+const tracados = (nome: string) => {
+  const bruto = arquivos[`../../assets/icones/${nome}.svg`];
+  return [...bruto.matchAll(/<(path|circle)\b([^>]*)\/>/g)].map((m) => ({ tag: m[1], attrs: m[2] }));
+};
+const areas = escritorio.areas.map((a) => ({ ...a, formas: tracados(a.icone) }));
+---
+
+<nav class="areas-anim" aria-label="Áreas de atuação">
+  <ul>
+    {
+      areas.map((a, i) => (
+        <li style={`--i:${i}`}>
+          <a href={`/areas/${a.slug}`}>
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+              {a.formas.map((f) => {
+                const at = Object.fromEntries([...f.attrs.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+                return f.tag === 'circle' ? <circle pathLength="1" cx={at.cx} cy={at.cy} r={at.r} /> : <path pathLength="1" d={at.d} />;
+              })}
+            </svg>
+            <span>{a.nome}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="fio" aria-hidden="true"><i></i></div>
+</nav>
+
+<style>
+  .areas-anim {
+    --ciclo: 10s;
+    width: 100%;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 22px 6px 16px;
+    border: 1px solid var(--rule);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+  a:hover {
+    border-color: var(--accent);
+  }
+  svg {
+    flex: none;
+  }
+  .fio {
+    height: 2px;
+    margin-top: 14px;
+    background: var(--rule);
+  }
+  .fio i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left center;
+  }
+
+  /* Celular: duas colunas, com o ícone ao lado do nome, para nenhum nome quebrar no meio. */
+  @media (max-width: 640px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    a {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  @media (min-width: 1001px) {
+    a {
+      padding: 26px 8px 18px;
+      font-size: 15px;
+    }
+    svg {
+      width: 52px;
+      height: 52px;
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    a {
+      animation: acende var(--ciclo) calc(var(--i) * 2.2s) infinite;
+    }
+    svg :global(path),
+    svg :global(circle) {
+      stroke-dasharray: 1;
+      animation: desenha var(--ciclo) calc(var(--i) * 2.2s) infinite both;
+    }
+    .fio i {
+      animation: avanca var(--ciclo) infinite;
+    }
+  }
+  @keyframes acende {
+    0%, 28%, 100% {
+      border-color: var(--rule);
+      color: var(--ink);
+    }
+    4%, 24% {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+  @keyframes desenha {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    14%, 100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes avanca {
+    0% {
+      transform: scaleX(0.125);
+    }
+    22% {
+      transform: scaleX(0.375);
+    }
+    44% {
+      transform: scaleX(0.625);
+    }
+    66% {
+      transform: scaleX(0.875);
+    }
+    78%, 94% {
+      transform: scaleX(1);
+    }
+    100% {
+      transform: scaleX(0.125);
+    }
+  }
+</style>

@@ -88,7 +88,7 @@ O Carlos escolheu o Astro.
 |---|---|---|
 | Faixa da página inicial | `faixa-inicio.jpg` | Prateleira com livros, Marcel Andrade, unsplash.com/photos/bQvmhoaryT4 |
 | Retrato da Lenise (4:5) | `retrato-lenise.jpg` | Xícara sobre o livro, Lauren Gray, unsplash.com/photos/RnRLoMSe9i0 |
-| Abertura da página inicial (2:3, mostrada em 1:1, 3:2 ou 5:4) | `lenise-abertura.jpg` | Mulher de blazer preto sorrindo, Annika Palmari, unsplash.com/photos/RIt88XBR3G0. Provisória até chegar a foto real da Lenise |
+| (removida) Foto de abertura da página inicial | `lenise-abertura.jpg` | Substituída pela animação das áreas (`AnimacaoAreas.astro`). A foto provisória de banco de imagens saiu do projeto |
 | Previdenciário | `area-previdenciario.jpg` | Pilha de papéis, Sharon McCutcheon, unsplash.com/photos/tn57JI3CewI |
 | Consumidor | `area-consumidor.jpg` | Pilha de recibos, unsplash.com/photos/dtkbdE4YKj8 |
 | Família | `area-familia.jpg` | Sol sobre a mesa de jantar, unsplash.com/photos/m2x91x7LqC8 |

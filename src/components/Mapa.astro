@@ -6,12 +6,14 @@ import { linkComoChegar } from '../data/escritorio';
 
 interface Props {
   class?: string;
+  /** Quando o botão "Como chegar" já está em outro lugar da página, só a imagem aparece. */
+  semBotao?: boolean;
 }
-const { class: classe } = Astro.props;
+const { class: classe, semBotao = false } = Astro.props;
 ---
 
 <div class:list={['mapa', classe]}>
-  {/* A imagem repete o destino do botão para quem usa o ponteiro; o botão é a única entrada por teclado. */}
+  {/* A imagem repete o destino do botão para quem usa o ponteiro; o botão (aqui ou em outro ponto da página) é a única entrada por teclado. */}
   <a class="quadro" href={linkComoChegar} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
     <Picture
       src={mapa}
@@ -23,9 +25,13 @@ const { class: classe } = Astro.props;
       decoding="async"
     />
   </a>
-  <a class="botao" href={linkComoChegar} target="_blank" rel="noopener" data-evento="clique_como_chegar">
-    <Icone nome="local" tamanho={20} />Como chegar
-  </a>
+  {
+    !semBotao && (
+      <a class="botao" href={linkComoChegar} target="_blank" rel="noopener" data-evento="clique_como_chegar">
+        <Icone nome="local" tamanho={20} />Como chegar
+      </a>
+    )
+  }
 </div>
 
 <style>

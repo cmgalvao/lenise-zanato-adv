@@ -1,6 +1,6 @@
 ---
 import Icone from '../Icone.astro';
-import { escritorio } from '../../data/escritorio';
+import { escritorio, linkComoChegar } from '../../data/escritorio';
 import { hrefAgendar } from '../../data/menu';
 import Mapa from '../Mapa.astro';
 import Relogio from '../Relogio.astro';
@@ -13,11 +13,12 @@ import Relogio from '../Relogio.astro';
   </h2>
   <div class="acoes">
     <a class="botao" href={hrefAgendar}><Icone nome="agenda" tamanho={20} />Agendar consulta</a>
-    <a class="txtlink" href={`mailto:${escritorio.email}`} data-evento="clique_email">Prefiro enviar um e-mail</a>
-    <a class="txtlink" href={escritorio.linkWhatsApp} target="_blank" rel="noopener" data-evento="clique_whatsapp">Prefiro falar pelo WhatsApp</a>
+    <a class="botao" href={`mailto:${escritorio.email}`} data-evento="clique_email"><Icone nome="email" tamanho={20} />Prefiro enviar um e-mail</a>
+    <a class="botao" href={escritorio.linkWhatsApp} target="_blank" rel="noopener" data-evento="clique_whatsapp"><Icone nome="whatsapp" tamanho={20} />Prefiro falar pelo WhatsApp</a>
+    <a class="botao" href={linkComoChegar} target="_blank" rel="noopener" data-evento="clique_como_chegar"><Icone nome="local" tamanho={20} />Como chegar</a>
   </div>
   <div class="relogio-bloco"><Relogio tema="verde" /></div>
-  <div class="mapa-bloco"><Mapa /></div>
+  <div class="mapa-bloco"><Mapa semBotao /></div>
 </section>
 
 <style>
@@ -28,15 +29,18 @@ import Relogio from '../Relogio.astro';
   }
   .acoes {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 20px 28px;
+    flex-direction: column;
+    gap: 14px;
     margin-top: 40px;
   }
-  .acoes .txtlink {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+  /* Botões empilhados na mesma largura: sem o fio reto à direita do botão de destaque. */
+  .acoes .botao::after {
+    display: none;
+  }
+  /* Os rótulos mais longos cabem numa linha só, mesmo no celular estreito. */
+  .acoes .botao {
+    padding-inline: 16px;
+    font-size: 17px;
   }
   .relogio-bloco {
     margin-top: 40px;
@@ -52,29 +56,43 @@ import Relogio from '../Relogio.astro';
       padding-top: 120px;
     }
     .acoes {
-      gap: 20px 40px;
       margin-top: 56px;
     }
   }
   @media (min-width: 1001px) {
+    /* Mapa à esquerda, em toda a altura; à direita, os botões um abaixo do outro e o horário. */
     .contato {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       column-gap: var(--g);
-      align-items: center;
+      grid-template-rows: auto auto 1fr;
+      align-items: start;
     }
     .say {
-      grid-column: 1 / 10;
-    }
-    .acoes {
-      grid-column: 1 / 9;
-    }
-    .relogio-bloco {
-      grid-column: 9 / 13;
-      margin-top: 56px;
+      grid-column: 1 / 11;
     }
     .mapa-bloco {
-      grid-column: 9 / 13;
+      grid-column: 1 / 8;
+      grid-row: 2 / 4;
+      align-self: stretch;
+      margin-top: 56px;
+      min-height: 360px;
+    }
+    .acoes {
+      grid-column: 8 / 13;
+      grid-row: 2;
+    }
+    .relogio-bloco {
+      grid-column: 8 / 13;
+      grid-row: 3;
+      margin-top: 40px;
+    }
+    .mapa-bloco :global(.mapa),
+    .mapa-bloco :global(.quadro) {
+      height: 100%;
+    }
+    .mapa-bloco :global(.quadro) {
+      aspect-ratio: auto;
     }
   }
 </style>

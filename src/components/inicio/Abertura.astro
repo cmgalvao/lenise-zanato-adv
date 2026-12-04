@@ -3,14 +3,14 @@ import Icone from '../Icone.astro';
 import { escritorio } from '../../data/escritorio';
 import { hrefAgendar } from '../../data/menu';
 import Relogio from '../Relogio.astro';
-import Foto from '../Foto.astro';
+import AnimacaoAreas from './AnimacaoAreas.astro';
 
 const { endereco: e } = escritorio;
 ---
 
 <section class="abertura" data-secao="abertura">
   <div class="retrato">
-    <Foto nome="lenise-abertura" alt="Retrato de uma advogada sorrindo, de blazer preto (foto provisória de banco de imagens)" proporcao="1/1" posicao="50% 18%" prioridade sizes="(min-width: 1001px) 40vw, 100vw" />
+    <AnimacaoAreas />
   </div>
   <div class="principal">
     <h1 class="say xl">Direito explicado com clareza, <em>para você decidir com segurança.</em></h1>
@@ -36,12 +36,15 @@ const { endereco: e } = escritorio;
   .abertura {
     display: flex;
     flex-direction: column;
-    gap: 48px;
-    padding: 32px var(--pad) 48px;
+    gap: 24px;
+    padding: 20px var(--pad) 40px;
   }
   .retrato {
     /* A foto é o primeiro item da abertura no celular; a frase vem logo abaixo. */
     width: 100%;
+  }
+  .principal .say {
+    font-size: clamp(30px, min(5.4vw, 6.4svh), 52px);
   }
   .principal {
     display: flex;
@@ -87,11 +90,7 @@ const { endereco: e } = escritorio;
 
   @media (min-width: 641px) {
     .abertura {
-      padding: 56px var(--pad) 72px;
-    }
-    /* Na tela média a foto ocupa a largura toda; mais baixa que no celular, para a frase não ir para longe. */
-    .retrato :global(.foto) {
-      aspect-ratio: 3 / 2 !important;
+      padding: 32px var(--pad) 56px;
     }
     .acoes {
       gap: 20px 36px;
@@ -108,9 +107,6 @@ const { endereco: e } = escritorio;
     .retrato {
       grid-column: 1 / 6;
       grid-row: 1;
-    }
-    .retrato :global(.foto) {
-      aspect-ratio: 5 / 4 !important;
     }
     .principal {
       grid-column: 7 / 13;
