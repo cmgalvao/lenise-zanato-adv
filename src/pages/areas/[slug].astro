@@ -93,7 +93,10 @@ const trilha: Trilha[] = [
       {
         outras.map((a) => (
           <li>
-            <a href={`/areas/${a.slug}`}>{a.titulo}</a>
+            <a href={`/areas/${a.slug}`} aria-label={a.titulo}>
+              <Icone nome={a.icone} tamanho={44} />
+              <span aria-hidden="true">{a.nome}</span>
+            </a>
           </li>
         ))
       }
@@ -191,18 +194,38 @@ const trilha: Trilha[] = [
     text-transform: uppercase;
   }
   .outras ul {
-    margin-top: 8px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
   }
   .outras a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
     min-height: 44px;
-    font-family: var(--font-serif);
-    font-size: 24px;
-    line-height: 32px;
-    text-underline-offset: 6px;
+    padding: 22px 4px 16px;
+    border: 1px solid var(--rule);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: break-word;
+  }
+  .outras a :global(svg) {
+    flex: none;
+  }
+  .outras a:hover {
+    border-color: var(--accent);
   }
   @media (min-width: 641px) {
+    .outras a {
+      font-size: 14px;
+    }
     .painel {
       padding: 96px var(--pad) 120px;
     }
@@ -289,6 +312,14 @@ const trilha: Trilha[] = [
     }
     .outras h2 {
       grid-column: 1 / 5;
+    }
+    .outras a {
+      padding: 26px 8px 18px;
+      font-size: 15px;
+    }
+    .outras a :global(svg) {
+      width: 52px;
+      height: 52px;
     }
     .outras ul {
       grid-column: 6 / 13;
