@@ -47,7 +47,7 @@ describe('schemaEscritorio', () => {
     expect(s.sameAs).toContain('https://www.instagram.com/lenise_adv/');
     expect(s.geo['@type']).toBe('GeoCoordinates');
     expect(s.geo.latitude).toBe(escritorio.geo!.lat);
-    expect(s.hasMap).toContain('google.com/maps');
+    expect(s.hasMap).toBe(escritorio.perfilGoogle);
   });
 
   it('liga a advogada por founder e employee, pelo @id', () => {

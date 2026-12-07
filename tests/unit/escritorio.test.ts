@@ -17,7 +17,7 @@ describe('escritorio', () => {
     });
     expect(escritorio.cidadeTopo).toBe('Advocacia em Frederico Westphalen/RS');
     expect(escritorio.prazoResposta).toBe('Respondo no mesmo dia útil.');
-    expect(escritorio.perfilGoogle).toBeNull();
+    expect(escritorio.perfilGoogle).toBe('https://g.page/r/CboTydFBXcg3EBM');
     expect(escritorio.geo).toEqual({ lat: -27.3566655, lng: -53.3964979 });
     expect(escritorio.online).toBe(true);
     expect(escritorio.atendimento).toEqual({

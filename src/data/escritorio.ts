@@ -56,7 +56,7 @@ export const escritorio: Escritorio = {
     usuario: '@lenise_adv',
     url: 'https://www.instagram.com/lenise_adv/',
   },
-  perfilGoogle: null,
+  perfilGoogle: 'https://g.page/r/CboTydFBXcg3EBM',
   geo: { lat: -27.3566655, lng: -53.3964979 },
   cidadeTopo: 'Advocacia em Frederico Westphalen/RS',
   prazoResposta: 'Respondo no mesmo dia útil.',
