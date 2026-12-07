@@ -12,6 +12,7 @@ import { escritorio } from '../data/escritorio';
   data-formulario
 >
   <input type="hidden" name="form-name" value="contato" />
+  <input type="hidden" name="subject" value={escritorio.assuntoPadrao} data-remove-prefix />
 
   <p class="armadilha" aria-hidden="true">
     <label>Não preencha este campo <input type="text" name="campo-extra" tabindex="-1" autocomplete="off" /></label>
@@ -49,7 +50,7 @@ import { escritorio } from '../data/escritorio';
 
   <div class="campo">
     <label for="mensagem">Mensagem <span class="opcional">(opcional)</span></label>
-    <textarea id="mensagem" name="mensagem" rows="5" maxlength="600" aria-describedby="dica-mensagem"></textarea>
+    <textarea id="mensagem" name="mensagem" rows="5" maxlength="600" aria-describedby="dica-mensagem">{escritorio.mensagemPadrao}</textarea>
     <p class="dica" id="dica-mensagem">
       Conte em poucas palavras o que está acontecendo. <span data-contador hidden></span>
     </p>

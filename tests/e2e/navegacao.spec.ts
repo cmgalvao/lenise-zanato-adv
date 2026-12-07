@@ -55,7 +55,7 @@ test.describe('navegação', () => {
     await page.goto('/sobre');
     const zap = page.locator('[data-barra-topo]').getByRole('link', { name: 'Falar pelo WhatsApp' });
     await expect(zap).toBeVisible();
-    await expect(zap).toHaveAttribute('href', 'https://wa.me/5555991888782');
+    await expect(zap).toHaveAttribute('href', 'https://wa.me/5555991888782?text=Ol%C3%A1%2C%20Lenise.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta.');
     const caixa = (await zap.boundingBox())!;
     const logo = (await page.locator('[data-barra-topo] .id').boundingBox())!;
     const menu = (await page.locator('[data-barra-topo] button[data-abre-menu]').boundingBox())!;
@@ -93,7 +93,7 @@ test.describe('navegação', () => {
   test('WhatsApp e rodapé com os dados oficiais', async ({ page }) => {
     await expect(page.locator('#contatos-rodape [data-evento="clique_whatsapp"]')).toHaveAttribute(
       'href',
-      'https://wa.me/5555991888782',
+      'https://wa.me/5555991888782?text=Ol%C3%A1%2C%20Lenise.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta.',
     );
     await expect(page.locator('footer')).toContainText('OAB/RS 96.533');
     await expect(page.locator('footer')).toContainText('Lenise Zanato Advocacia');

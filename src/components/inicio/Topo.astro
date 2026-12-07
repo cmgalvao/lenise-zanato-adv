@@ -20,7 +20,7 @@ const atalhos = [
     <nav aria-label="Atalhos da página">
       {atalhos.map((a) => <a href={a.href}>{a.rotulo}</a>)}
     </nav>
-    <a class="email" href={`mailto:${escritorio.email}`} data-evento="clique_email">{escritorio.email}</a>
+    <a class="email" href={escritorio.linkEmail} data-evento="clique_email">{escritorio.email}</a>
     <button class="menu" type="button" data-abre-menu aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
       Menu
     </button>

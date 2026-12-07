@@ -6,7 +6,7 @@ describe('escritorio', () => {
     expect(escritorio.nome).toBe('Lenise Zanato Advocacia');
     expect(escritorio.advogada).toBe('Lenise da Silva Zanato');
     expect(escritorio.oab).toBe('OAB/RS 96.533');
-    expect(escritorio.linkWhatsApp).toBe('https://wa.me/5555991888782');
+    expect(escritorio.linkWhatsApp).toBe('https://wa.me/5555991888782?text=Ol%C3%A1%2C%20Lenise.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta.');
     expect(escritorio.linkTelefone).toBe('tel:+5555991888782');
     expect(escritorio.telefoneExibicao).toBe('(55) 99188-8782');
     expect(escritorio.endereco.cep).toBe('98400-000');

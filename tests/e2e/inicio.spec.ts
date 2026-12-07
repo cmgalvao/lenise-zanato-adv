@@ -12,7 +12,7 @@ async function semRolagemLateral(page: Page) {
   expect(largura).toBeLessThanOrEqual(janela);
 }
 
-const MAILTO = 'mailto:lenisezanatoadvocacia@gmail.com';
+const MAILTO = 'mailto:lenisezanatoadvocacia@gmail.com?subject=Contato%20pelo%20site&body=Ol%C3%A1%2C%20Lenise.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta.%0D%0A%0D%0AMeu%20nome%3A%0D%0ATelefone%3A%0D%0ASobre%20o%20que%20preciso%20de%20orienta%C3%A7%C3%A3o%3A';
 
 /** Os itens visíveis da linha de cima do topo cabem nela, sem se sobrepor. */
 async function linhaDeCimaCabe(page: Page) {
@@ -133,7 +133,7 @@ test.describe('página inicial', () => {
 
     await expect(abertura).toContainText('Ou fale pelo WhatsApp, (55) 99188-8782. Respondo no mesmo dia útil.');
     const numero = abertura.getByRole('link', { name: '(55) 99188-8782' });
-    await expect(numero).toHaveAttribute('href', 'https://wa.me/5555991888782');
+    await expect(numero).toHaveAttribute('href', 'https://wa.me/5555991888782?text=Ol%C3%A1%2C%20Lenise.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta.');
     await expect(numero).toHaveAttribute('data-evento', 'clique_whatsapp');
     await expect(numero).toHaveAttribute('target', '_blank');
     await expect(numero).toHaveAttribute('rel', 'noopener');
@@ -203,7 +203,7 @@ test.describe('página inicial', () => {
     await expect(email).toHaveAttribute('data-evento', 'clique_email');
     await expect(contato.locator('[data-evento="clique_whatsapp"]')).toHaveAttribute(
       'href',
-      'https://wa.me/5555991888782',
+      'https://wa.me/5555991888782?text=Ol%C3%A1%2C%20Lenise.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta.',
     );
     for (const evento of ['clique_telefone', 'clique_instagram', 'clique_como_chegar']) {
       // "Como chegar" também aparece no bloco do mapa, na chamada final.

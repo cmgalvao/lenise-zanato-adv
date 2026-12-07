@@ -22,6 +22,9 @@ export type Escritorio = {
   linkWhatsApp: string;
   linkTelefone: string;
   email: string;
+  linkEmail: string;
+  mensagemPadrao: string;
+  assuntoPadrao: string;
   instagram: { usuario: string; url: string };
   perfilGoogle: string | null;
   geo: { lat: number; lng: number } | null;
@@ -34,6 +37,12 @@ export type Escritorio = {
   online: true;
   areas: AreaResumo[];
 };
+
+// Texto aprovado em 2026-12-07 para WhatsApp, e-mail e formulário.
+const mensagemPadrao = 'Olá, Lenise. Vim pelo site e gostaria de agendar uma consulta.';
+const assuntoPadrao = 'Contato pelo site';
+const email = 'lenisezanatoadvocacia@gmail.com';
+const corpoEmail = [mensagemPadrao, '', 'Meu nome:', 'Telefone:', 'Sobre o que preciso de orientação:'].join(String.fromCharCode(13, 10));
 
 export const escritorio: Escritorio = {
   nome: 'Lenise Zanato Advocacia',
@@ -49,9 +58,12 @@ export const escritorio: Escritorio = {
     cep: '98400-000',
   },
   telefoneExibicao: '(55) 99188-8782',
-  linkWhatsApp: 'https://wa.me/5555991888782',
+  linkWhatsApp: `https://wa.me/5555991888782?text=${encodeURIComponent(mensagemPadrao)}`,
   linkTelefone: 'tel:+5555991888782',
-  email: 'lenisezanatoadvocacia@gmail.com',
+  email,
+  linkEmail: `mailto:${email}?subject=${encodeURIComponent(assuntoPadrao)}&body=${encodeURIComponent(corpoEmail)}`,
+  mensagemPadrao,
+  assuntoPadrao,
   instagram: {
     usuario: '@lenise_adv',
     url: 'https://www.instagram.com/lenise_adv/',
