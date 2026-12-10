@@ -44,7 +44,7 @@ const passos = [
         <li class="passo">
           <span class="n">{String(i + 1).padStart(2, '0')}</span>
           <div class="desenho" aria-hidden="true">
-            <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" focusable="false" set:html={p.desenho} />
+            <svg viewBox="0 30 300 144" preserveAspectRatio="xMidYMid meet" focusable="false" set:html={p.desenho} />
           </div>
           <h3>{p.titulo} <em>{p.destaque}</em></h3>
           <p>{p.texto}</p>
@@ -52,6 +52,13 @@ const passos = [
       ))
     }
   </ol>
+  <div class="indicador" data-indicador aria-hidden="true">
+    <div class="trilho"><span class="progresso" data-progresso></span></div>
+    <div class="pontos">
+      {passos.map(() => <span class="ponto"></span>)}
+      <span class="dica">Arraste para ver os 4 passos</span>
+    </div>
+  </div>
 </section>
 
 <script>
@@ -60,44 +67,58 @@ const passos = [
 
 <style>
   .como {
-    padding: 88px var(--pad);
+    padding: 64px var(--pad);
   }
   .cabeca {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
   .sub {
     max-width: 30ch;
     font-size: 14px;
     line-height: 20px;
   }
+  /* Celular e tablet: uma fileira que rola na horizontal, com encaixe de cartão em cartão. */
   .passos {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
     gap: 12px;
+    margin: 0 calc(var(--pad) * -1);
+    padding: 0 var(--pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--pad);
+    scrollbar-width: none;
+  }
+  .passos::-webkit-scrollbar {
+    display: none;
+  }
+  .passos:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
   .passo {
     position: relative;
     display: flex;
+    flex: 0 0 84%;
     flex-direction: column;
-    min-height: 380px;
-    padding: 20px;
+    scroll-snap-align: start;
+    padding: 14px 18px 16px;
     background: var(--cream-field);
     color: var(--soil-brown);
   }
   .n {
     font-size: 14px;
+    line-height: 16px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  /* No celular e no tablet o desenho fica no fluxo, com as mesmas medidas do desenho aprovado
-     (22% de 380 px de topo e 36% de altura): o cartão cresce com o texto, sem sobrepô-lo. */
+  /* A figura mantém a escala do desenho aprovado; só o branco em volta foi cortado (viewBox). */
   .desenho {
     flex: none;
-    margin: 37.6px -20px -3.4px;
-    height: 136.8px;
+    margin: 0 -18px 2px;
+    height: 98px;
   }
   .desenho svg {
     width: 100%;
@@ -132,14 +153,54 @@ const passos = [
   }
   .passo p {
     max-width: 34ch;
-    margin-top: 14px;
+    margin-top: 8px;
     font-size: 15px;
     line-height: 23px;
   }
 
+  /* Indicador de progresso logo abaixo da fileira. */
+  .indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .trilho {
+    height: 3px;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .progresso {
+    display: block;
+    height: 100%;
+    width: 25%;
+    background: currentColor;
+    transform-origin: left;
+  }
+  .pontos {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: color-mix(in srgb, currentColor 28%, transparent);
+    transition: width 0.25s, background 0.25s;
+  }
+  .ponto[data-ativo] {
+    width: 26px;
+    background: currentColor;
+  }
+  .dica {
+    margin-left: 8px;
+    font-size: 13px;
+    opacity: 0.75;
+  }
+
   @media (min-width: 641px) {
     .como {
-      padding: 120px var(--pad) 140px;
+      padding: 96px var(--pad) 104px;
     }
     .cabeca {
       flex-direction: row;
@@ -147,35 +208,56 @@ const passos = [
       align-items: flex-end;
       gap: var(--g);
     }
-    .passos {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
     .passo {
-      min-height: 460px;
-    }
-    .desenho {
-      margin-top: 55.2px;
-      margin-bottom: 0;
-      height: 165.6px;
+      flex-basis: 42%;
     }
   }
+  /* Desktop: as quatro colunas lado a lado. Figuras e textos mantêm o tamanho aprovado; o que
+     diminuiu foi o branco: número, figura e texto ficam encostados uns nos outros. */
   @media (min-width: 1001px) {
+    .como {
+      padding: 96px var(--pad) 104px;
+    }
     .passos {
+      display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: end;
-      height: 640px;
+      height: 372px;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
     }
     .passo {
+      flex: none;
       height: 100%;
       min-height: 0;
+      padding: 16px 20px 18px;
     }
     .desenho {
       position: absolute;
       left: 0;
       right: 0;
-      top: 22%;
-      height: 36%;
+      top: 38px;
+      height: 148px;
       margin: 0;
+    }
+    .passo p {
+      margin-top: 10px;
+    }
+    /* Entre 1001 e 1279 px as colunas são estreitas: "Acompanhamento" não cabe em 26 px. */
+    h3 {
+      font-size: clamp(21px, 2vw, 26px);
+    }
+    h3 em {
+      font-size: clamp(23px, 2.15vw, 28px);
+    }
+    .indicador {
+      display: none;
+    }
+  }
+  @media (min-width: 1280px) {
+    .passos {
+      height: 360px;
     }
   }
   /* As colunas sobem uma vez ao entrar na tela: só no desktop, com JavaScript e sem "reduzir movimento". */
@@ -187,16 +269,16 @@ const passos = [
       transition: opacity 0.6s 0.5s;
     }
     .passos:not([data-visto]) .passo:nth-child(1) {
-      height: 78%;
+      height: 86%;
     }
     .passos:not([data-visto]) .passo:nth-child(2) {
-      height: 58%;
+      height: 78%;
     }
     .passos:not([data-visto]) .passo:nth-child(3) {
-      height: 46%;
+      height: 72%;
     }
     .passos:not([data-visto]) .passo:nth-child(4) {
-      height: 38%;
+      height: 66%;
     }
     .passos:not([data-visto]) .desenho {
       opacity: 0;
